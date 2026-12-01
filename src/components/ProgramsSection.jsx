@@ -57,6 +57,7 @@ export default function ProgramsSection({ navigateTo, onSelectProgram }) {
           pin: true,
           pinSpacing: true,
           scrub: 0.6,
+          refreshPriority: 6,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
@@ -133,7 +134,7 @@ export default function ProgramsSection({ navigateTo, onSelectProgram }) {
               className="btn btn-secondary"
               onClick={() => navigateTo('projects')}
             >
-              Explore Projects <ArrowRight size={15} />
+              Explore Projects
             </button>
           </div>
         </div>

@@ -1,24 +1,44 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
 export { BrandLogo };
 
 const PRIMARY_NAV_ITEMS = [
-  { id: 'home', label: 'HOME', targetId: 'home' },
-  { id: 'campus', label: 'CAMPUS', targetId: 'campus' },
-  { id: 'internships', label: 'INTERNSHIPS', targetId: 'internships' },
-  { id: 'projects', label: 'PROJECTS', targetId: 'projects' },
-  { id: 'about', label: 'ABOUT', targetId: 'about' },
+  { id: 'home', label: 'HOME', path: '/' },
+  { id: 'campus', label: 'CAMPUS', path: '/community' },
+  { id: 'internships', label: 'INTERNSHIPS', path: '/internships' },
+  { id: 'projects', label: 'PROJECTS', path: '/projects' },
+  { id: 'about', label: 'ABOUT', path: '/about' },
 ];
 
-export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisible = true }) {
+export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, isVisible = true }) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [activeNavId, setActiveNavId] = useState('home');
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Derive active route path
+  const activePath = currentRoute || (typeof window !== 'undefined' ? window.location.pathname : '/');
+
+  // Match activeNavId to current route
+  useEffect(() => {
+    if (activePath === '/' || activePath === 'home') {
+      setActiveNavId('home');
+    } else if (activePath.includes('community') || activePath.includes('campus')) {
+      setActiveNavId('campus');
+    } else if (activePath.includes('internships')) {
+      setActiveNavId('internships');
+    } else if (activePath.includes('projects')) {
+      setActiveNavId('projects');
+    } else if (activePath.includes('about')) {
+      setActiveNavId('about');
+    } else {
+      setActiveNavId('');
+    }
+  }, [activePath]);
 
   // Hide navbar whenever any popup/modal overlay is open in the DOM
   useEffect(() => {
@@ -39,22 +59,15 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
   const itemRefs = useRef({});
   const [pillStyle, setPillStyle] = useState({ left: 0, top: 0, width: 0, height: 0, opacity: 0 });
 
-  // Smooth scroll to an in-page section with sticky header offset
-  const scrollToSection = (targetId) => {
+  // Navigate to target route
+  const handleNav = (path) => {
     setMobileMenuOpen(false);
-    if (!targetId || targetId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setActiveNavId('home');
-      return;
+    if (navigateTo) {
+      navigateTo(path);
+    } else if (typeof window !== 'undefined') {
+      window.location.href = path;
     }
-
-    const targetEl = document.getElementById(targetId);
-    if (targetEl) {
-      const navOffset = 75;
-      const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - navOffset;
-      window.scrollTo({ top: targetPos, behavior: 'smooth' });
-      setActiveNavId(targetId);
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Monitor screen width (<= 920px triggers mobile/tablet layout)
@@ -107,7 +120,7 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
               }
             }
           }
-          setActiveNavId(currentFound);
+          setActiveNavId((prev) => (prev !== currentFound ? currentFound : prev));
           ticking = false;
         });
         ticking = true;
@@ -250,7 +263,7 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
   return (
     <>
       {/* 13. NO LAYOUT SHIFT: Top spacer reserves exact initial height on interior pages so content isn't covered by fixed navbar */}
-      {currentRoute !== 'home' && (
+      {activePath !== '/' && activePath !== 'home' && (
         <div style={{ height: isMobile ? '72px' : '90px', width: '100%', pointerEvents: 'none' }} />
       )}
 
@@ -273,7 +286,7 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
         >
           <BrandLogo 
             width={188} 
-            onClick={() => scrollToSection('home')} 
+            onClick={() => handleNav('/')} 
           />
         </div>
 
@@ -322,7 +335,7 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
                   key={item.id}
                   ref={(el) => (itemRefs.current[item.id] = el)}
                   className={`navbar-link-item ${isActive ? 'active' : ''}`}
-                  onClick={() => scrollToSection(item.targetId)}
+                  onClick={() => handleNav(item.path)}
                   style={{
                     position: 'relative',
                     zIndex: 2,
@@ -363,7 +376,7 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
         >
           <button 
             className="navbar-join-btn"
-            onClick={openJoinModal}
+            onClick={() => handleNav('/join')}
             style={{
               background: '#FF6A00',
               color: '#FFFFFF',
@@ -391,7 +404,6 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
             }}
           >
             <span style={{ display: 'inline-block', lineHeight: 1 }}>Join Now</span>
-            <ArrowRight size={arrowSize} className="navbar-join-arrow" strokeWidth={2.2} />
           </button>
 
           {/* Responsive Mobile Menu Button */}
@@ -437,7 +449,7 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
               <button 
                 key={item.id}
                 className="mobile-nav-link" 
-                onClick={() => scrollToSection(item.targetId)}
+                onClick={() => handleNav(item.path)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -465,10 +477,10 @@ export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisi
           <div style={{ marginTop: '0.5rem', paddingTop: '0.5rem', borderTop: '1px solid rgba(255, 106, 0, 0.15)' }}>
             <button 
               className="btn" 
-              style={{ width: '100%', height: '44px', borderRadius: '22px', fontSize: '0.92rem', background: '#FF6A00', color: '#FFFFFF', border: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }} 
-              onClick={() => { setMobileMenuOpen(false); openJoinModal(); }}
+              style={{ width: '100%', height: '44px', borderRadius: '8px', fontSize: '0.92rem', background: '#FF6A00', color: '#FFFFFF', border: 'none', fontWeight: 600, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} 
+              onClick={() => { setMobileMenuOpen(false); handleNav('/join'); }}
             >
-              Join Now <ArrowRight size={14} />
+              Join Now
             </button>
           </div>
         </div>

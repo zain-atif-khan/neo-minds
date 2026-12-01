@@ -1,0 +1,300 @@
+/* Learning Tracks Section - Ascending Staircase */
+.learning-tracks-section {
+  position: relative;
+  width: 100%;
+  background: #080808 !important;
+  color: #F5F5F5;
+  overflow: clip;
+  z-index: 40;
+  isolation: isolate;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tracks-intro-block {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(60px, 8vh, 80px) 5vw clamp(20px, 3vh, 32px) 5vw;
+  box-sizing: border-box;
+  background: #080808;
+}
+
+.tracks-intro-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 800px;
+}
+
+.tracks-badge {
+  font-family: 'Space Grotesk', 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #FF6A00;
+  font-weight: 600;
+}
+
+.tracks-title {
+  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.3rem, 3.8vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.tracks-title-orange {
+  color: #FF6A00;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.tracks-subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.9rem, 1.05vw, 1.02rem);
+  color: #8E8E8E;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 680px;
+}
+
+.tracks-pin-wrapper {
+  position: relative;
+  width: 100%;
+  background: #080808 !important;
+  box-sizing: border-box;
+  z-index: 40;
+}
+
+.tracks-pinned-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 70px);
+  min-height: calc(100vh - 70px);
+  background: #080808 !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 40;
+  overflow: hidden;
+  padding: 12px 4vw;
+}
+
+.tracks-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 1360px;
+  height: 460px;
+  min-height: 450px;
+  background: #080808 !important;
+  margin: 0 auto;
+}
+
+.tracks-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.tracks-drawn-path {
+  filter: drop-shadow(0 0 4px rgba(255, 106, 0, 0.45));
+}
+
+.tracks-arrowhead {
+  filter: drop-shadow(0 0 5px #FF6A00);
+  transition: opacity 0.2s ease;
+}
+
+/* Track Cards */
+.tracks-card {
+  position: absolute;
+  width: clamp(260px, 20vw, 300px);
+  min-height: 58px;
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 4;
+  cursor: default;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+
+  /* Hidden initially */
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(16px) scale(0.96) !important;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.tracks-card.is-revealed {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+.tracks-card-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tracks-card-num {
+  font-family: 'Space Grotesk', 'IBM Plex Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.tracks-card-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.tracks-card-middle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.tracks-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+  color: #FFFFFF;
+}
+
+.tracks-card-tagline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.70rem;
+  line-height: 1.35;
+  margin: 0;
+  color: #8E8E8E;
+}
+
+.tracks-card-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tracks-card-outcome {
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #A0A0A0;
+  white-space: nowrap;
+}
+
+.tracks-node {
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #555555;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+
+.tracks-node--active {
+  background: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 0 16px #FFFFFF, 0 0 24px #FF6A00;
+  transform: translateY(-50%) scale(1.2);
+}
+
+.tracks-card--inactive {
+  background: #0E0E0E !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.tracks-card--active {
+  background: linear-gradient(135deg, #FF6A00 0%, #FF5500 100%) !important;
+  border: 1.5px solid #FF8533;
+  color: #FFFFFF;
+  box-shadow: 0 0 38px rgba(255, 106, 0, 0.52), 0 8px 28px rgba(0, 0, 0, 0.8);
+}
+
+.tracks-card--active .tracks-card-title,
+.tracks-card--active .tracks-card-num,
+.tracks-card--active .tracks-card-tagline,
+.tracks-card--active .tracks-card-outcome {
+  color: #FFFFFF !important;
+}
+
+/* Desktop Staircase Layout */
+@media (min-width: 901px) {
+  .tracks-card--0 { left: 4.5%; top: 370px; }
+  .tracks-card--1 { left: 21%; top: 280px; }
+  .tracks-card--2 { left: 37.5%; top: 190px; }
+  .tracks-card--3 { left: 54%; top: 100px; }
+  .tracks-card--4 { left: 70.5%; top: 10px; }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .tracks-card {
+    width: clamp(210px, 19vw, 245px);
+    padding: 8px 12px;
+  }
+  .tracks-card--0 { left: 2%; top: 350px; }
+  .tracks-card--1 { left: 18%; top: 265px; }
+  .tracks-card--2 { left: 34%; top: 180px; }
+  .tracks-card--3 { left: 50%; top: 95px; }
+  .tracks-card--4 { left: 66%; top: 10px; }
+}
+
+@media (max-width: 768px) {
+  .tracks-pinned-stage {
+    height: auto;
+    min-height: auto;
+    padding: 16px 5vw 32px 5vw;
+  }
+  .tracks-canvas {
+    height: auto;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 28px;
+  }
+  .tracks-card {
+    position: relative !important;
+    left: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+  }
+  .tracks-node {
+    left: -22px;
+  }
+}
+

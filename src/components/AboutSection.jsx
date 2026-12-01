@@ -71,7 +71,7 @@ export default function AboutSection({ onOpenJoinModal }) {
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          refreshPriority: -1,
+          refreshPriority: 2,
           onUpdate: (self) => {
             const p = self.progress;
             if (p < 0.38) {
@@ -126,7 +126,6 @@ export default function AboutSection({ onOpenJoinModal }) {
               type="button"
             >
               <span>EXPLORE THE BRIDGE</span>
-              <ArrowRight size={14} className="about-explore-arrow" />
             </button>
           </div>
         </div>

@@ -1,0 +1,278 @@
+/* ==========================================================================
+   COMMUNITY NETWORKING — STAGGERED LADDER TYPOGRAPHY SECTION
+   Diagonal left-to-right ladder composition with full-width orange expansion
+   ========================================================================== */
+
+.community-networking-section {
+  position: relative;
+  width: 100%;
+  background: #080808;
+  color: #f5f5f5;
+  padding: clamp(80px, 10vh, 120px) 0 clamp(60px, 8vh, 96px) 0;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  isolation: isolate;
+  z-index: 20;
+  overflow-x: hidden;
+}
+
+.networking-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  box-sizing: border-box;
+}
+
+/* ── PRESERVED SECTION HEADER ── */
+.networking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: clamp(48px, 7vh, 72px);
+  flex-wrap: wrap;
+}
+
+.networking-header-left {
+  max-width: 760px;
+}
+
+.networking-title {
+  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0;
+}
+
+.networking-title-orange {
+  color: #ff6a00;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.networking-header-right {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.networking-intro-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  color: #8e8e8e;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.networking-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ff6a00;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.networking-header-btn:hover {
+  background: #ff5500;
+  transform: translateY(-2px);
+}
+
+/* ── STAGGERED LADDER TYPOGRAPHY LIST ── */
+.ladder-typo-list {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ladder-row {
+  position: relative;
+  width: 100%;
+  background: #080808;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.36s ease;
+  --ladder-offset: 0%;
+}
+
+/* Progressive Diagonal Ladder Offsets (Left -> Center-Left -> Center-Right -> Right) */
+.ladder-step--1 { --ladder-offset: 0%; }
+.ladder-step--2 { --ladder-offset: 13%; }
+.ladder-step--3 { --ladder-offset: 26%; }
+.ladder-step--4 { --ladder-offset: 39%; }
+
+.ladder-row.is-open {
+  background: #ff6a00;
+  border-bottom-color: #ff6a00;
+}
+
+.ladder-row-inner {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 4vw;
+  box-sizing: border-box;
+}
+
+.ladder-row-trigger {
+  width: 100%;
+  display: block;
+  padding: clamp(20px, 3vh, 34px) 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.ladder-row.is-open .ladder-row-trigger {
+  padding-bottom: clamp(14px, 2vh, 22px);
+}
+
+/* Heading stays strictly at its ladder offset both collapsed & expanded */
+.ladder-row-title {
+  display: inline-block;
+  margin-left: var(--ladder-offset);
+  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.7rem, 2.9vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #f0f0f0;
+  transition: color 0.3s ease;
+}
+
+.ladder-row.is-open .ladder-row-title {
+  color: #080808;
+}
+
+/* Expandable Description Area inside Solid Orange Panel */
+.ladder-row-panel {
+  height: 0;
+  overflow: hidden;
+  will-change: height;
+}
+
+.ladder-panel-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 8px 0 clamp(32px, 4.5vh, 52px) 0;
+  box-sizing: border-box;
+  will-change: transform, opacity;
+}
+
+.ladder-row-desc {
+  margin: 0 0 0 calc(var(--ladder-offset) + 4%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.95rem, 1.12vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: #111111;
+  max-width: 480px;
+}
+
+/* Simple Solid Black Circular Minus Control on Right */
+.ladder-minus-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #080808;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: clamp(8px, 4vw, 64px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ladder-minus-bar {
+  width: 14px;
+  height: 1.8px;
+  background: #ff6a00;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   TABLET BREAKPOINT (769px – 1060px)
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1060px) and (min-width: 769px) {
+  .ladder-step--1 { --ladder-offset: 0%; }
+  .ladder-step--2 { --ladder-offset: 9%; }
+  .ladder-step--3 { --ladder-offset: 18%; }
+  .ladder-step--4 { --ladder-offset: 27%; }
+
+  .ladder-row-title {
+    font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+  }
+
+  .ladder-row-desc {
+    margin-left: var(--ladder-offset);
+    max-width: 420px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   MOBILE BREAKPOINT (<= 768px): Simplified Staggered Ladder + Tap
+   ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .networking-header {
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .ladder-step--1 { --ladder-offset: 0%; }
+  .ladder-step--2 { --ladder-offset: 6%; }
+  .ladder-step--3 { --ladder-offset: 12%; }
+  .ladder-step--4 { --ladder-offset: 18%; }
+
+  .ladder-row-trigger {
+    padding: 20px 0;
+  }
+
+  .ladder-row-title {
+    font-size: clamp(1.18rem, 4.6vw, 1.55rem);
+    letter-spacing: -0.02em;
+    max-width: calc(100% - var(--ladder-offset));
+  }
+
+  .ladder-panel-content {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 4px 0 24px 0;
+  }
+
+  .ladder-row-desc {
+    margin-left: var(--ladder-offset);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+
+  .ladder-minus-circle {
+    width: 36px;
+    height: 36px;
+    margin-right: 0;
+  }
+
+  .ladder-minus-bar {
+    width: 12px;
+  }
+}

@@ -178,18 +178,12 @@ function PathwayStage({ activePathway }) {
       {/* ── STUDENT PATHWAY ── */}
       <div className={`prz-panel prz-panel--student ${showStudent ? 'prz-panel--visible' : 'prz-panel--hidden'}`}
         aria-hidden={!showStudent}>
-        <div className="prz-eyebrow">
-          STUDENT PATHWAY
-        </div>
         <PathwayItems items={STUDENT_PATH} />
       </div>
 
       {/* ── AMBASSADOR PATHWAY ── */}
       <div className={`prz-panel prz-panel--ambassador ${!showStudent ? 'prz-panel--visible' : 'prz-panel--hidden'}`}
         aria-hidden={showStudent}>
-        <div className="prz-eyebrow">
-          AMBASSADOR PATHWAY
-        </div>
         <PathwayItems items={AMBASSADOR_PATH} />
       </div>
     </div>
@@ -264,10 +258,6 @@ export default function ApplicationSection() {
                 onMouseLeave={() => setActiveZone(null)}
               >
                 <span className="editorial-bg-num" aria-hidden="true">01</span>
-                <div className="editorial-kicker-label">
-                  <span className="editorial-indicator-dot" />
-                  FOR STUDENTS
-                </div>
                 <div className="editorial-dominant-word">BUILD</div>
                 <div className="editorial-scatter-cloud">
                   <div className="scatter-row scatter-row--1">
@@ -287,10 +277,6 @@ export default function ApplicationSection() {
                 onMouseLeave={() => setActiveZone(null)}
               >
                 <span className="editorial-bg-num" aria-hidden="true">02</span>
-                <div className="editorial-kicker-label">
-                  <span className="editorial-indicator-dot" />
-                  FOR AMBASSADORS
-                </div>
                 <div className="editorial-dominant-word">LEAD</div>
                 <div className="editorial-scatter-cloud">
                   <div className="scatter-row scatter-row--1">
@@ -327,7 +313,6 @@ export default function ApplicationSection() {
               <div className="app-pathway-index">01</div>
               <div className="app-pathway-divider" />
               <div className="app-pathway-body">
-                <div className="app-pathway-label">STUDENTS</div>
                 <h3 className="app-pathway-title">
                   Start building<br />your skills.
                 </h3>
@@ -360,7 +345,6 @@ export default function ApplicationSection() {
                 style={{ transform: `translate3d(${dotOffset.x}px, ${dotOffset.y}px, 0)` }}
               >
                 <span className="app-rule-dot" />
-                <span className="app-rule-dot-glow" />
               </div>
               <div className="app-rule-line app-rule-line--bottom" />
             </div>
@@ -381,7 +365,6 @@ export default function ApplicationSection() {
               <div className="app-pathway-index">02</div>
               <div className="app-pathway-divider" />
               <div className="app-pathway-body">
-                <div className="app-pathway-label">AMBASSADORS</div>
                 <h3 className="app-pathway-title">
                   Lead Neo Minds<br />on your campus.
                 </h3>

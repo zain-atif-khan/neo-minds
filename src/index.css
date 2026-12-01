@@ -164,7 +164,7 @@ img {
   font-size: 0.925rem;
   font-weight: 600;
   padding: 0.75rem 1.6rem;
-  border-radius: 9999px;
+  border-radius: 8px;
   transition: all var(--transition-smooth);
   white-space: nowrap;
   user-select: none;
@@ -250,7 +250,7 @@ img {
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
+  border-radius: 6px;
   font-size: 0.785rem;
   font-weight: 600;
 }
@@ -1627,7 +1627,7 @@ img {
   gap: 0.5rem;
   background: #151515;
   border: 1.5px solid rgba(255, 106, 0, 0.4);
-  border-radius: 9999px;
+  border-radius: 8px;
   padding: 0.65rem 1.4rem;
   font-family: var(--font-sans);
   font-size: 0.84rem;
@@ -1741,10 +1741,13 @@ img {
    04 Ã¢â‚¬â€ PROGRAMS (Continuous Fan / Angled Card Composition)
    ========================================================================== */
 .programs-section {
+  position: relative;
   background: var(--bg-primary);
   border-top: none;
   padding-top: 2.25rem;
   padding-bottom: 2rem;
+  isolation: isolate;
+  z-index: 20;
 }
 
 .programs-header-row {
@@ -2257,7 +2260,7 @@ img {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 106, 0, 0.35);
   padding: 5px 12px;
-  border-radius: 9999px;
+  border-radius: 6px;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -2521,7 +2524,7 @@ img {
   background: #1A120B;
   border: 1px solid rgba(255, 106, 0, 0.2);
   padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 
 .ps-modal-footer {
@@ -3552,7 +3555,7 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
   color: #FF6A00;
   background: rgba(255, 106, 0, 0.08);
   padding: 0.15rem 0.6rem;
-  border-radius: 9999px;
+  border-radius: 6px;
   width: fit-content;
 }
 
@@ -3687,6 +3690,8 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
   flex-direction: column;
   box-sizing: border-box;
   overflow: hidden;
+  isolation: isolate;
+  z-index: 20;
 }
 
 .about-bridge-container {
@@ -4009,9 +4014,12 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
    Editorial split composition: numbered, line-driven, no generic cards
    ========================================================================== */
 .application-section {
+  position: relative;
   background: var(--bg-primary);
   border-top: none !important;
   padding: 2.5rem 0 4.25rem 0 !important;
+  isolation: isolate;
+  z-index: 20;
 }
 
 /* Ã¢â€â‚¬Ã¢â€â‚¬ Section Header Grid Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ */
@@ -4445,7 +4453,7 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
   background: #151515;
   border: 1px solid var(--border-light);
   padding: 0.18rem 0.55rem;
-  border-radius: 9999px;
+  border-radius: 6px;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
@@ -5010,6 +5018,8 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
   border: none !important;
   border-top: none !important;
   border-bottom: none !important;
+  isolation: isolate;
+  z-index: 20;
 }
 
 /* â”€â”€ Section Intro: Clean Editorial Two-Column Header (Left: Heading, Right: Subtext) â”€â”€ */
@@ -5428,12 +5438,12 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
   flex-direction: column;
 }
 
+.ig-status-label,
 .ig-status-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: #9CA3AF;
   margin-bottom: 0.45rem;
 }
@@ -6049,12 +6059,12 @@ body:has(.modal-backdrop, .ps-modal-backdrop, .stage-context-popup-overlay) .mob
     margin-bottom: 2.25rem;
   }
 
+  .ig-mobile-status-label,
   .ig-mobile-status-eyebrow {
     font-family: var(--font-mono, monospace);
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
     color: #9CA3AF;
     margin-bottom: 0.5rem;
   }
