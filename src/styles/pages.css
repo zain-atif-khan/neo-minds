@@ -1,0 +1,446 @@
+/* ==========================================================================
+   NEOMINDS MULTI-PAGE EDITORIAL SYSTEM
+   Clean, card-free editorial typography on near-black (#080808).
+   White (#F5F5F5) text, NeoMinds orange (#FF6A00) only for meaningful emphasis.
+   ========================================================================== */
+
+.nm-page {
+  background: #080808;
+  color: #f5f5f5;
+  min-height: 70vh;
+}
+
+.nm-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.nm-section {
+  padding: clamp(3rem, 5.5vw, 5rem) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.nm-section--first {
+  border-top: none;
+  padding-top: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+/* Breadcrumb trail */
+.nm-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: #777777;
+}
+
+.nm-breadcrumbs a,
+.nm-breadcrumbs button {
+  color: #b8b8b8;
+  transition: color 0.18s ease;
+  font-size: 0.84rem;
+}
+
+.nm-breadcrumbs a:hover,
+.nm-breadcrumbs button:hover {
+  color: #ff6a00;
+}
+
+.nm-breadcrumbs .nm-bc-current {
+  color: #ff6a00;
+}
+
+/* Page Hero */
+.nm-page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: end;
+}
+
+.nm-h1 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.35rem, 5vw, 4.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #f5f5f5;
+  margin: 0;
+}
+
+.nm-h1 span,
+.nm-h2 span {
+  color: #ff6a00;
+}
+
+.nm-h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #f5f5f5;
+  margin: 0;
+}
+
+.nm-h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  color: #f5f5f5;
+  margin: 0;
+}
+
+.nm-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.65;
+  color: #cccccc;
+  margin: 0;
+  max-width: 60ch;
+}
+
+.nm-body {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #b8b8b8;
+  margin: 0;
+  max-width: 66ch;
+}
+
+.nm-meta {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: #888888;
+}
+
+.nm-hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.nm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.nm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border-radius: 8px;
+  background: #ff6a00;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid #ff6a00;
+  transition: background 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.nm-btn-primary:hover {
+  background: #e55a00;
+  transform: translateY(-1px);
+}
+
+.nm-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.35rem;
+  border-radius: 8px;
+  background: transparent;
+  color: #f5f5f5;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.nm-btn-secondary:hover {
+  border-color: #ff6a00;
+  color: #ffffff;
+}
+
+.nm-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #ff6a00;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+.nm-text-link:hover {
+  opacity: 0.85;
+}
+
+/* Editorial Split & Prose Layouts (No Cards) */
+.nm-editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.nm-prose-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-width: 68ch;
+}
+
+.nm-section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+/* Clean Typographic Index Rows (No Card Borders/Backgrounds) */
+.nm-list-rows {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nm-list-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 1.5rem;
+  padding: 1.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  align-items: start;
+}
+
+.nm-list-row--clickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.nm-list-row--clickable:hover .nm-row-title {
+  color: #ff6a00;
+}
+
+.nm-row-num {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ff6a00;
+  padding-top: 0.2rem;
+}
+
+.nm-row-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  line-height: 1.25;
+  color: #f5f5f5;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+/* Simple Lists */
+.nm-bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0;
+  margin: 0;
+}
+
+.nm-bullet-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #cccccc;
+}
+
+.nm-bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 1.5px;
+  background: #ff6a00;
+}
+
+/* Subtle Inline Tags (used sparingly for tech stacks) */
+.nm-inline-meta {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: #888888;
+  line-height: 1.5;
+}
+
+/* Sub-nav / Filter Tabs */
+.nm-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+.nm-subnav-link {
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #cccccc;
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.nm-subnav-link:hover,
+.nm-subnav-link.is-active {
+  border-color: #ff6a00;
+  color: #ff6a00;
+}
+
+/* Project Showcase Grid (only for actual project showcases) */
+.nm-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.nm-showcase-item {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.nm-showcase-item:hover .nm-row-title {
+  color: #ff6a00;
+}
+
+/* Accordion FAQ */
+.nm-faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nm-faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nm-faq-trigger {
+  width: 100%;
+  text-align: left;
+  padding: 1.25rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f5f5f5;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nm-faq-trigger:hover {
+  color: #ff6a00;
+}
+
+.nm-faq-answer {
+  padding: 0 0 1.25rem 0;
+  max-width: 68ch;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #b8b8b8;
+}
+
+/* Editorial CTA Band (No Box/Card Container) */
+.nm-cta-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Media Box */
+.nm-media-frame {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #111111;
+}
+
+.nm-media-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 1023px) {
+  .nm-page-hero,
+  .nm-section-head,
+  .nm-editorial-split,
+  .nm-cta-inline {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .nm-container {
+    padding: 0 1.15rem;
+  }
+
+  .nm-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .nm-list-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.25rem 0;
+  }
+
+  .nm-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nm-btn-primary,
+  .nm-btn-secondary {
+    width: 100%;
+  }
+}

@@ -2,14 +2,14 @@ import React, { useState, useRef } from 'react';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/' },
-  { label: 'Connect', path: '/connect' },
   { label: 'Programs', path: '/programs' },
-  { label: 'Projects', path: '/projects' },
+  { label: 'Campus', path: '/campus' },
   { label: 'Internships', path: '/internships' },
-  { label: 'Community', path: '/community' },
-  { label: 'FAQ', path: '/faq' },
-  { label: 'About', path: '/about' },
+  { label: 'Projects', path: '/projects' },
   { label: 'Join', path: '/join' },
+  { label: 'About', path: '/about' },
+  { label: 'Contact', path: '/contact' },
+  { label: 'FAQ', path: '/faq' },
 ];
 
 export default function FooterSection({ navigateTo }) {

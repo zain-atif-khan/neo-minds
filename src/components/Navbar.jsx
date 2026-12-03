@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -6,39 +7,36 @@ export { BrandLogo };
 
 const PRIMARY_NAV_ITEMS = [
   { id: 'home', label: 'HOME', path: '/' },
-  { id: 'campus', label: 'CAMPUS', path: '/community' },
+  { id: 'programs', label: 'PROGRAMS', path: '/programs' },
+  { id: 'campus', label: 'CAMPUS', path: '/campus' },
   { id: 'internships', label: 'INTERNSHIPS', path: '/internships' },
   { id: 'projects', label: 'PROJECTS', path: '/projects' },
   { id: 'about', label: 'ABOUT', path: '/about' },
 ];
 
-export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, isVisible = true }) {
+function getActiveNavIdForPath(pathname) {
+  const normalized = (pathname || '/').replace(/\/+$/, '') || '/';
+  if (normalized === '/') return 'home';
+  if (normalized === '/programs' || normalized.startsWith('/programs/')) return 'programs';
+  if (normalized === '/campus' || normalized.startsWith('/campus/') || normalized === '/community' || normalized === '/connect') return 'campus';
+  if (normalized === '/internships' || normalized === '/skill-assessment') return 'internships';
+  if (normalized === '/projects' || normalized.startsWith('/projects/')) return 'projects';
+  if (normalized === '/about') return 'about';
+  return '';
+}
+
+export default function Navbar({ currentRoute, navigateTo, openJoinModal, isVisible = true }) {
+  const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isSmallMobile, setIsSmallMobile] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [activeNavId, setActiveNavId] = useState('home');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Derive active route path
-  const activePath = currentRoute || (typeof window !== 'undefined' ? window.location.pathname : '/');
-
-  // Match activeNavId to current route
-  useEffect(() => {
-    if (activePath === '/' || activePath === 'home') {
-      setActiveNavId('home');
-    } else if (activePath.includes('community') || activePath.includes('campus')) {
-      setActiveNavId('campus');
-    } else if (activePath.includes('internships')) {
-      setActiveNavId('internships');
-    } else if (activePath.includes('projects')) {
-      setActiveNavId('projects');
-    } else if (activePath.includes('about')) {
-      setActiveNavId('about');
-    } else {
-      setActiveNavId('');
-    }
-  }, [activePath]);
+  // Derive active navigation item directly from the actual current route/URL
+  const activePath = location?.pathname || currentRoute || (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const activeNavId = getActiveNavIdForPath(activePath);
 
   // Hide navbar whenever any popup/modal overlay is open in the DOM
   useEffect(() => {
@@ -70,10 +68,11 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Monitor screen width (<= 920px triggers mobile/tablet layout)
+  // Monitor screen width (<= 1023px triggers mobile/tablet layout, <= 375px triggers compact mobile)
   useEffect(() => {
     const checkScreen = () => {
-      setIsMobile(window.innerWidth <= 920);
+      setIsMobile(window.innerWidth <= 1023);
+      setIsSmallMobile(window.innerWidth <= 375);
     };
     checkScreen();
     window.addEventListener('resize', checkScreen);
@@ -89,7 +88,7 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
     return () => motionQuery.removeEventListener('change', handler);
   }, []);
 
-  // High-performance scroll-driven continuous scrub interpolation & active section detection
+  // High-performance scroll-driven continuous scrub interpolation
   useEffect(() => {
     let ticking = false;
 
@@ -100,27 +99,6 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
           // Progress 0 -> 1 smoothly mapped across 0px to 90px
           const progress = Math.min(Math.max(scrollY / 90, 0), 1);
           setScrollProgress(progress);
-
-          // Detect active section based on scroll offset
-          const sectionIds = ['about', 'internships', 'projects', 'campus'];
-          let currentFound = 'home';
-          
-          if (scrollY < 300) {
-            currentFound = 'home';
-          } else {
-            for (const id of sectionIds) {
-              const el = document.getElementById(id);
-              if (el) {
-                const rect = el.getBoundingClientRect();
-                // If section top has passed upper viewport threshold
-                if (rect.top <= 200) {
-                  currentFound = id;
-                  break;
-                }
-              }
-            }
-          }
-          setActiveNavId((prev) => (prev !== currentFound ? currentFound : prev));
           ticking = false;
         });
         ticking = true;
@@ -135,6 +113,10 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
 
   // Position the sliding active pill highlight
   const updatePill = () => {
+    if (!activeNavId) {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
+      return;
+    }
     const activeEl = itemRefs.current[activeNavId];
     if (activeEl) {
       setPillStyle({
@@ -144,6 +126,8 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
         height: activeEl.offsetHeight,
         opacity: 1,
       });
+    } else {
+      setPillStyle((prev) => ({ ...prev, opacity: 0 }));
     }
   };
 
@@ -207,7 +191,7 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
 
   // Side padding: 0 6vw -> 0 28px
   const paddingVal = isMobile 
-    ? (p === 0 ? '0 12px' : '0 12px') 
+    ? (isSmallMobile ? '0 10px' : '0 12px') 
     : (p === 0 ? '0 6vw' : `0 ${lerp(48, 28, p)}px`);
 
   // ============================================================
@@ -215,7 +199,9 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
   // ============================================================
   // Initial: ~160px width, Scrolled: ~133px width (scale = 0.835)
   // On mobile: scale down appropriately to avoid cramping
-  const logoScale = isMobile ? lerp(0.82, 0.74, p) : lerp(1, 0.835, p);
+  const logoScale = isMobile
+    ? (isSmallMobile ? lerp(0.70, 0.64, p) : lerp(0.82, 0.74, p))
+    : lerp(1, 0.835, p);
 
   // ============================================================
   // 8. JOIN NOW CTA BUTTON DIMENSIONS (VIBRANT ORANGE)
@@ -223,11 +209,11 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
   // Proportional scaling integrated with shrinking navbar:
   // Desktop Initial: height 38px, width 114px, padding 0 14px, radius 12px, font 0.84rem
   // Scrolled: height 32px, width 102px, padding 0 12px, radius 10px, font 0.79rem
-  const btnHeight = isMobile ? lerp(34, 30, p) : lerp(38, 32, p);
+  const btnHeight = isMobile ? (isSmallMobile ? lerp(32, 28, p) : lerp(34, 30, p)) : lerp(38, 32, p);
   const btnWidth = isMobile ? 'auto' : `${lerp(114, 102, p)}px`;
-  const btnPadding = isMobile ? `0 ${lerp(12, 10, p)}px` : `0 ${lerp(14, 12, p)}px`;
+  const btnPadding = isMobile ? (isSmallMobile ? '0 9px' : `0 ${lerp(12, 10, p)}px`) : `0 ${lerp(14, 12, p)}px`;
   const btnRadius = isMobile ? lerp(10, 8, p) : lerp(12, 10, p);
-  const btnFontSize = isMobile ? `${lerp(0.80, 0.76, p)}rem` : `${lerp(0.84, 0.79, p)}rem`;
+  const btnFontSize = isMobile ? (isSmallMobile ? '0.74rem' : `${lerp(0.80, 0.76, p)}rem`) : `${lerp(0.84, 0.79, p)}rem`;
   const btnGap = isMobile ? `${lerp(6, 5.5, p)}px` : `${lerp(7.5, 6.5, p)}px`;
   const arrowSize = isMobile ? 12 : Math.round(lerp(13, 12, p));
 
@@ -302,7 +288,7 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
               justifySelf: 'center',
               display: 'flex',
               alignItems: 'center',
-              gap: '30px',
+              gap: 'clamp(8px, 1.25vw, 20px)',
               position: 'relative',
               padding: '2px 0',
             }}
@@ -339,7 +325,7 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
                   style={{
                     position: 'relative',
                     zIndex: 2,
-                    padding: '8px 14px',
+                    padding: '8px 11px',
                     border: 'none',
                     background: 'transparent',
                     borderRadius: '11px',
@@ -370,7 +356,7 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
             justifySelf: 'end', 
             display: 'flex', 
             alignItems: 'center', 
-            gap: isMobile ? '0.45rem' : '0.85rem', 
+            gap: isMobile ? (isSmallMobile ? '0.35rem' : '0.45rem') : '0.85rem', 
             flexShrink: 0 
           }}
         >
@@ -412,7 +398,7 @@ export default function Navbar({ currentRoute = '/', navigateTo, openJoinModal, 
               className="btn-circle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
-              style={{ width: '38px', height: '38px', background: 'transparent', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#F5F5F5' }}
+              style={{ width: isSmallMobile ? '34px' : '38px', height: isSmallMobile ? '34px' : '38px', background: 'transparent', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#F5F5F5' }}
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>

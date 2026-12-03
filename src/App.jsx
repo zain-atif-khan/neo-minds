@@ -3,16 +3,23 @@ import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-ro
 import Navbar from './components/Navbar';
 import FooterSection from './components/FooterSection';
 
-// 9 Dedicated Pages
+// Dedicated Multi-Page Architecture
 import HomePage from './pages/HomePage';
 import ConnectPage from './pages/ConnectPage';
 import ProgramsPage from './pages/ProgramsPage';
+import ProgramDetailPage from './pages/ProgramDetailPage';
 import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 import InternshipsPage from './pages/InternshipsPage';
+import SkillAssessmentPage from './pages/SkillAssessmentPage';
 import CommunityPage from './pages/CommunityPage';
+import CampusPage from './pages/CampusPage';
+import { CampusChaptersPage, CampusAmbassadorsPage, CampusPartnershipsPage } from './pages/CampusSubPages';
 import FAQPage from './pages/FAQPage';
 import AboutPage from './pages/AboutPage';
 import JoinPage from './pages/JoinPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 // Modals
 import AssessmentModal from './components/AssessmentModal';
@@ -188,7 +195,9 @@ function AppContent() {
   const isNavbarVisible = !isHome || isHeroAnimationComplete;
 
   const handleNavigation = (path) => {
-    navigate(path);
+    if (!path) return;
+    const normalized = path.startsWith('/') ? path : `/${path}`;
+    navigate(normalized);
   };
 
   return (
@@ -231,12 +240,32 @@ function AppContent() {
           />
           <Route
             path="/programs"
+            element={<ProgramsPage navigateTo={handleNavigation} />}
+          />
+          <Route
+            path="/programs/:slug"
+            element={<ProgramDetailPage navigateTo={handleNavigation} />}
+          />
+          <Route
+            path="/campus"
             element={
-              <ProgramsPage
+              <CampusPage
                 navigateTo={handleNavigation}
-                onSelectProgram={() => navigate('/programs')}
+                onSelectCollege={(college) => setActiveCollegeModal(college)}
               />
             }
+          />
+          <Route
+            path="/campus/chapters"
+            element={<CampusChaptersPage navigateTo={handleNavigation} />}
+          />
+          <Route
+            path="/campus/ambassadors"
+            element={<CampusAmbassadorsPage navigateTo={handleNavigation} />}
+          />
+          <Route
+            path="/campus/partnerships"
+            element={<CampusPartnershipsPage navigateTo={handleNavigation} />}
           />
           <Route
             path="/projects"
@@ -248,6 +277,10 @@ function AppContent() {
             }
           />
           <Route
+            path="/projects/:slug"
+            element={<ProjectDetailPage navigateTo={handleNavigation} />}
+          />
+          <Route
             path="/internships"
             element={
               <InternshipsPage
@@ -255,6 +288,18 @@ function AppContent() {
                 onApplyInternship={(internship) =>
                   setApplyModalData({ item: internship, type: 'internship' })
                 }
+                hasCompletedAssessment={hasCompletedAssessment}
+                currentScore={currentScore}
+                skillBreakdown={skillBreakdown}
+                onOpenAssessmentModal={() => setIsAssessmentOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/skill-assessment"
+            element={
+              <SkillAssessmentPage
+                navigateTo={handleNavigation}
                 hasCompletedAssessment={hasCompletedAssessment}
                 currentScore={currentScore}
                 skillBreakdown={skillBreakdown}
@@ -274,29 +319,15 @@ function AppContent() {
           <Route path="/faq" element={<FAQPage />} />
           <Route
             path="/about"
-            element={<AboutPage openJoinModal={() => navigate('/join')} />}
+            element={<AboutPage navigateTo={handleNavigation} openJoinModal={() => navigate('/join')} />}
           />
-          <Route path="/join" element={<JoinPage />} />
+          <Route path="/join" element={<JoinPage navigateTo={handleNavigation} />} />
+          <Route path="/contact" element={<ContactPage navigateTo={handleNavigation} />} />
 
-          {/* Catch-all fallback Route */}
+          {/* Custom 404 Route */}
           <Route
             path="*"
-            element={
-              <HomePage
-                navigateTo={handleNavigation}
-                openJoinModal={() => navigate('/join')}
-                onSelectProgram={() => navigate('/programs')}
-                onOpenDemo={(project) => setActiveProjectDemo(project)}
-                onApplyInternship={(internship) =>
-                  setApplyModalData({ item: internship, type: 'internship' })
-                }
-                hasCompletedAssessment={hasCompletedAssessment}
-                currentScore={currentScore}
-                skillBreakdown={skillBreakdown}
-                onOpenAssessmentModal={() => setIsAssessmentOpen(true)}
-                onHeroAnimationComplete={() => setIsHeroAnimationComplete(true)}
-              />
-            }
+            element={<NotFoundPage navigateTo={handleNavigation} />}
           />
         </Routes>
       </main>

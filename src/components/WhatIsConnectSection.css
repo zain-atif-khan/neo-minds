@@ -475,9 +475,9 @@
    ══════════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
   .stack-roadmap-section {
-    height: calc(100vh - 70px);
-    min-height: 540px;
-    padding: 20px 18px 24px;
+    height: calc(100svh - 68px);
+    min-height: 520px;
+    padding: 18px 16px 22px;
   }
 
   .stack-roadmap-header {

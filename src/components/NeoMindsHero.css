@@ -565,30 +565,49 @@
   .hero-component-root .hero-reveal-center {
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 360px;
+    width: 94%;
+    max-width: 92vw;
+    padding: 0 4px;
     margin: 0 auto;
+    box-sizing: border-box;
   }
 
   .hero-component-root .neo-minds-reveal-title {
-    font-size: clamp(2.7rem, 11vw, 3.8rem);
+    font-size: clamp(3.35rem, 17.6vw, 5.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  .hero-component-root .brand-word-neo,
+  .hero-component-root .brand-word-minds {
+    font-weight: 700;
+  }
+
+  .hero-component-root .neo-minds-sub-wrapper {
+    gap: 0.85rem;
+    margin-top: 0.95rem;
   }
 
   .hero-component-root .tech-hub-line {
-    width: 24px;
+    width: clamp(22px, 7vw, 36px);
   }
 
   .hero-component-root .neo-minds-reveal-sub {
-    font-size: 0.8rem;
-    letter-spacing: 0.22em;
+    font-size: clamp(0.76rem, 2.8vw, 0.92rem);
+    letter-spacing: 0.28em;
+    font-weight: 500;
   }
 
   .hero-component-root .neo-minds-reveal-desc {
-    font-size: 0.95rem;
+    font-size: clamp(0.92rem, 3.6vw, 1.05rem);
+    font-weight: 400;
     line-height: 1.5;
     margin-top: 1.15rem;
     padding: 0 0.25rem;
-    max-width: 310px;
+    max-width: 325px;
   }
 
   /* Desktop / Mobile Orbital SVG Display Toggle */
@@ -625,7 +644,7 @@
     justify-content: center;
     gap: 10px;
     width: 100%;
-    max-width: 310px;
+    max-width: 325px;
     margin-top: 1.4rem;
     padding: 0;
     box-sizing: border-box;
@@ -633,7 +652,7 @@
 
   .hero-component-root .join-dodge-field {
     flex: 1 1 0;
-    width: 50%;
+    width: auto;
     min-width: 0 !important;
     max-width: none !important;
     height: 44px !important;
@@ -672,7 +691,7 @@
 
   .hero-component-root .final-cta-secondary {
     flex: 1 1 0;
-    width: 50%;
+    width: auto;
     min-width: 0 !important;
     max-width: none !important;
     height: 44px !important;
@@ -745,6 +764,22 @@
   /* White sheet reveal sits on top of all images (z-index 30) */
   .hero-component-root .hero-opaque-sheet {
     z-index: 30 !important;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-component-root .neo-minds-reveal-title {
+    font-size: clamp(3.05rem, 17vw, 3.55rem);
+  }
+
+  .hero-component-root .final-cta-group {
+    max-width: 288px;
+    gap: 8px;
+  }
+
+  .hero-component-root .final-cta-btn {
+    font-size: 0.82rem;
+    padding: 0 8px;
   }
 }
 

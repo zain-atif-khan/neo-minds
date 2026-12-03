@@ -13,9 +13,6 @@ import WhoIsThisForSection from '../components/WhoIsThisForSection';
 // Section 05: Programs
 import ProgramsSection from '../components/ProgramsSection';
 
-// Section 06: Learning Journey (Flowing Undulating Wave Timeline)
-import LearningJourneySection from '../components/LearningJourneySection';
-
 // Section 07: Featured Projects
 import ProjectsSection from '../components/ProjectsSection';
 
@@ -108,9 +105,6 @@ export default function HomePage({
         onSelectProgram={onSelectProgram || (() => navigateTo('/programs'))}
       />
 
-      {/* ── 06. LEARNING JOURNEY (FLOWING WAVE TIMELINE) ── */}
-      <LearningJourneySection navigateTo={navigateTo} />
-
       {/* ── 07. FEATURED PROJECTS ── */}
       <ProjectsSection
         navigateTo={navigateTo}
@@ -142,11 +136,11 @@ export default function HomePage({
       {/* ── 13. FREQUENTLY ASKED QUESTIONS ── */}
       <FAQSection navigateTo={navigateTo} />
 
-      {/* ── 14. ABOUT NEO MINDS ── */}
-      <AboutSection onOpenJoinModal={openJoinModal} />
-
-      {/* ── 15. CONTACT / APPLICATION FORM ── */}
+      {/* ── 14. CONTACT / APPLICATION FORM ── */}
       <JoinContactSection />
+
+      {/* ── 15. ABOUT NEO MINDS ── */}
+      <AboutSection onOpenJoinModal={openJoinModal} />
     </div>
   );
 }
