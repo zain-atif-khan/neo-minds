@@ -338,7 +338,8 @@
   }
 
   .who-selector-title {
-    font-size: clamp(1.65rem, 6.4vw, 2.1rem);
+    font-size: clamp(2rem, 7.8vw, 2.65rem);
+    line-height: 1.1;
   }
 
   .who-selector-stage {
@@ -424,7 +425,7 @@
   }
 
   .selector-content-heading {
-    font-size: 1.45rem;
+    font-size: clamp(1.5rem, 5.6vw, 1.85rem);
   }
 
   .selector-content-desc {

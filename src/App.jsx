@@ -1,25 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import FooterSection from './components/FooterSection';
-
-// Dedicated Multi-Page Architecture
 import HomePage from './pages/HomePage';
-import ConnectPage from './pages/ConnectPage';
-import ProgramsPage from './pages/ProgramsPage';
-import ProgramDetailPage from './pages/ProgramDetailPage';
-import ProjectsPage from './pages/ProjectsPage';
-import ProjectDetailPage from './pages/ProjectDetailPage';
-import InternshipsPage from './pages/InternshipsPage';
-import SkillAssessmentPage from './pages/SkillAssessmentPage';
-import CommunityPage from './pages/CommunityPage';
-import CampusPage from './pages/CampusPage';
-import { CampusChaptersPage, CampusAmbassadorsPage, CampusPartnershipsPage } from './pages/CampusSubPages';
-import FAQPage from './pages/FAQPage';
-import AboutPage from './pages/AboutPage';
-import JoinPage from './pages/JoinPage';
-import ContactPage from './pages/ContactPage';
-import NotFoundPage from './pages/NotFoundPage';
 
 // Modals
 import AssessmentModal from './components/AssessmentModal';
@@ -35,38 +17,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
-  window.gsap = gsap;
-  window.ScrollTrigger = ScrollTrigger;
 }
 
 import { saveCurrentScrollY, getSavedScrollY, checkIsReloadBelowHero } from './utils/scrollState';
 
-/**
- * ScrollToTop Component
- * Immediately resets window scroll and refreshes GSAP triggers on route change.
- */
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [pathname]);
-
-  return null;
-}
-
-/**
- * Inner Application Component containing routing and layout
- */
-function AppContent() {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  // Detect if visitor reloaded while scrolled down past the hero on home
+export default function App() {
+  // Detect if visitor reloaded while scrolled down past the hero
   const isReloadBelowHero = checkIsReloadBelowHero();
 
   // Dynamic Assessment State
@@ -79,20 +35,13 @@ function AppContent() {
   });
   const [skillBreakdown, setSkillBreakdown] = useState(SKILL_ASSESSMENT_DATA.breakdown);
 
-  // Track Hero animation on Home page (Defaults to true on interior pages or when reloaded below hero)
-  const isHome = location.pathname === '/';
-  const [isHeroAnimationComplete, setIsHeroAnimationComplete] = useState(() => !isHome || isReloadBelowHero);
+  // Track Hero animation on Home page (Defaults to true if visitor reloads below the hero)
+  const [isHeroAnimationComplete, setIsHeroAnimationComplete] = useState(() => isReloadBelowHero);
 
-  // Continuously record scroll position in sessionStorage
-  useEffect(() => {
-    let scrollRaf = null;
+  // Continuously record the exact scroll position in sessionStorage
+  React.useEffect(() => {
     const handleScroll = () => {
-      if (!scrollRaf) {
-        scrollRaf = requestAnimationFrame(() => {
-          saveCurrentScrollY();
-          scrollRaf = null;
-        });
-      }
+      saveCurrentScrollY();
     };
 
     const handleBeforeUnload = () => {
@@ -107,13 +56,12 @@ function AppContent() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('pagehide', handleBeforeUnload);
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
     };
   }, []);
 
-  // When reloading below hero on home, restore scroll
-  useEffect(() => {
-    if (isHome && isReloadBelowHero) {
+  // When reloading below the hero, restore the visitor to their exact saved scroll position
+  React.useEffect(() => {
+    if (isReloadBelowHero) {
       const targetY = getSavedScrollY();
       if (targetY > 80) {
         ScrollTrigger.refresh();
@@ -127,29 +75,36 @@ function AppContent() {
         return () => clearTimeout(timer);
       }
     }
-  }, [isHome, isReloadBelowHero]);
+  }, [isReloadBelowHero]);
 
-  // Synchronize ScrollTrigger instances on load
-  useEffect(() => {
+  // Synchronize ScrollTrigger instances when intro completes normally or assets finish loading
+  React.useEffect(() => {
     const handleLoad = () => {
-      ScrollTrigger.sort();
       ScrollTrigger.refresh();
     };
     window.addEventListener('load', handleLoad);
-    const timer = setTimeout(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    }, 500);
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 500);
+    const timer2 = setTimeout(() => ScrollTrigger.refresh(), 1200);
 
     return () => {
       window.removeEventListener('load', handleLoad);
       clearTimeout(timer);
+      clearTimeout(timer2);
     };
   }, []);
 
-  // Pin/lock page scrolling ONLY during genuine home hero intro animation
-  useEffect(() => {
-    if (isHome && !isHeroAnimationComplete && !isReloadBelowHero) {
+  React.useEffect(() => {
+    if (isHeroAnimationComplete && !isReloadBelowHero) {
+      const timer = setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [isHeroAnimationComplete, isReloadBelowHero]);
+
+  // Pin/lock page scrolling ONLY during genuine intro animation (never when restored below hero)
+  React.useEffect(() => {
+    if (!isHeroAnimationComplete && !isReloadBelowHero) {
       const originalOverflow = document.body.style.overflow;
       const originalHtmlOverflow = document.documentElement.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -169,15 +124,31 @@ function AppContent() {
         window.removeEventListener('touchmove', preventScroll);
       };
     }
-  }, [isHome, isHeroAnimationComplete, isReloadBelowHero]);
+  }, [isHeroAnimationComplete, isReloadBelowHero]);
 
   // Modals state
   const [isAssessmentOpen, setIsAssessmentOpen] = useState(false);
   const [activeCollegeModal, setActiveCollegeModal] = useState(null);
   const [activeProjectDemo, setActiveProjectDemo] = useState(null);
-  const [applyModalData, setApplyModalData] = useState(null);
+  const [applyModalData, setApplyModalData] = useState(null); // { item, type }
   const [authModalState, setAuthModalState] = useState({ isOpen: false, mode: 'login' });
+
+  // User state
   const [user, setUser] = useState(null);
+
+  // Smooth in-page section scrolling
+  const scrollToSection = (targetId) => {
+    if (!targetId || targetId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById(targetId);
+    if (el) {
+      const navOffset = 75;
+      const targetPos = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
+      window.scrollTo({ top: targetPos, behavior: 'smooth' });
+    }
+  };
 
   const handleScoreUpdate = (newScore, newBreakdown) => {
     setCurrentScore(newScore);
@@ -191,195 +162,72 @@ function AppContent() {
     }
   };
 
-  // On interior pages, navbar is always visible; on home it waits for hero
-  const isNavbarVisible = !isHome || isHeroAnimationComplete;
-
-  const handleNavigation = (path) => {
-    if (!path) return;
-    const normalized = path.startsWith('/') ? path : `/${path}`;
-    navigate(normalized);
-  };
+  // Navbar is visible once hero animation completes
+  const isNavbarVisible = isHeroAnimationComplete;
 
   return (
     <div className="neominds-app">
-      <ScrollToTop />
-
       {/* Primary Sticky Header */}
-      <Navbar
-        currentRoute={location.pathname}
-        navigateTo={handleNavigation}
-        openJoinModal={() => navigate('/join')}
+      <Navbar 
+        navigateTo={scrollToSection}
+        openJoinModal={() => setAuthModalState({ isOpen: true, mode: 'join' })}
         isVisible={isNavbarVisible}
       />
 
-      {/* Main Multi-Page Website Content (curtain-content over 3D footer) */}
+      {/* Main Single-Page Website Content (z-index: 10, background: #FFFFFF) */}
       <main className="curtain-content">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                navigateTo={handleNavigation}
-                openJoinModal={() => navigate('/join')}
-                onSelectProgram={() => navigate('/programs')}
-                onOpenDemo={(project) => setActiveProjectDemo(project)}
-                onApplyInternship={(internship) =>
-                  setApplyModalData({ item: internship, type: 'internship' })
-                }
-                hasCompletedAssessment={hasCompletedAssessment}
-                currentScore={currentScore}
-                skillBreakdown={skillBreakdown}
-                onOpenAssessmentModal={() => setIsAssessmentOpen(true)}
-                onHeroAnimationComplete={() => setIsHeroAnimationComplete(true)}
-              />
-            }
-          />
-          <Route
-            path="/connect"
-            element={<ConnectPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/programs"
-            element={<ProgramsPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/programs/:slug"
-            element={<ProgramDetailPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/campus"
-            element={
-              <CampusPage
-                navigateTo={handleNavigation}
-                onSelectCollege={(college) => setActiveCollegeModal(college)}
-              />
-            }
-          />
-          <Route
-            path="/campus/chapters"
-            element={<CampusChaptersPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/campus/ambassadors"
-            element={<CampusAmbassadorsPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/campus/partnerships"
-            element={<CampusPartnershipsPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/projects"
-            element={
-              <ProjectsPage
-                navigateTo={handleNavigation}
-                onOpenDemo={(project) => setActiveProjectDemo(project)}
-              />
-            }
-          />
-          <Route
-            path="/projects/:slug"
-            element={<ProjectDetailPage navigateTo={handleNavigation} />}
-          />
-          <Route
-            path="/internships"
-            element={
-              <InternshipsPage
-                navigateTo={handleNavigation}
-                onApplyInternship={(internship) =>
-                  setApplyModalData({ item: internship, type: 'internship' })
-                }
-                hasCompletedAssessment={hasCompletedAssessment}
-                currentScore={currentScore}
-                skillBreakdown={skillBreakdown}
-                onOpenAssessmentModal={() => setIsAssessmentOpen(true)}
-              />
-            }
-          />
-          <Route
-            path="/skill-assessment"
-            element={
-              <SkillAssessmentPage
-                navigateTo={handleNavigation}
-                hasCompletedAssessment={hasCompletedAssessment}
-                currentScore={currentScore}
-                skillBreakdown={skillBreakdown}
-                onOpenAssessmentModal={() => setIsAssessmentOpen(true)}
-              />
-            }
-          />
-          <Route
-            path="/community"
-            element={
-              <CommunityPage
-                navigateTo={handleNavigation}
-                onSelectCollege={(college) => setActiveCollegeModal(college)}
-              />
-            }
-          />
-          <Route path="/faq" element={<FAQPage />} />
-          <Route
-            path="/about"
-            element={<AboutPage navigateTo={handleNavigation} openJoinModal={() => navigate('/join')} />}
-          />
-          <Route path="/join" element={<JoinPage navigateTo={handleNavigation} />} />
-          <Route path="/contact" element={<ContactPage navigateTo={handleNavigation} />} />
-
-          {/* Custom 404 Route */}
-          <Route
-            path="*"
-            element={<NotFoundPage navigateTo={handleNavigation} />}
-          />
-        </Routes>
+        <HomePage 
+          navigateTo={scrollToSection}
+          openJoinModal={() => setAuthModalState({ isOpen: true, mode: 'join' })}
+          onSelectCollege={(college) => setActiveCollegeModal(college)}
+          onSelectProgram={() => scrollToSection('programs')}
+          onOpenDemo={(project) => setActiveProjectDemo(project)}
+          onOpenAssessmentModal={() => setIsAssessmentOpen(true)}
+          onApplyInternship={(internship) => setApplyModalData({ item: internship, type: 'internship' })}
+          currentScore={currentScore}
+          skillBreakdown={skillBreakdown}
+          hasCompletedAssessment={hasCompletedAssessment}
+          onHeroAnimationComplete={() => setIsHeroAnimationComplete(true)}
+        />
       </main>
 
-      {/* Neo Minds Curtain Footer Layer (z-index: 1, sticky bottom: 0 across all 9 pages) */}
-      <FooterSection navigateTo={handleNavigation} />
+      {/* Neo Minds Curtain Footer Layer (z-index: 1, sticky bottom: 0) */}
+      <FooterSection navigateTo={scrollToSection} />
 
       {/* Interactive Global Modals */}
-      <AssessmentModal
+      <AssessmentModal 
         isOpen={isAssessmentOpen}
         onClose={() => setIsAssessmentOpen(false)}
         onCompleteScore={handleScoreUpdate}
-        navigateTo={handleNavigation}
+        navigateTo={scrollToSection}
       />
 
-      <CollegeDetailModal
+      <CollegeDetailModal 
         college={activeCollegeModal}
         onClose={() => setActiveCollegeModal(null)}
         onJoinCampus={() => {
           setActiveCollegeModal(null);
-          setApplyModalData({
-            item: { title: `${activeCollegeModal.name} Chapter` },
-            type: 'campus',
-          });
+          setApplyModalData({ item: { title: `${activeCollegeModal.name} Chapter` }, type: 'campus' });
         }}
       />
 
-      <ProjectDemoModal
+      <ProjectDemoModal 
         project={activeProjectDemo}
         onClose={() => setActiveProjectDemo(null)}
       />
 
-      <ApplyModal
+      <ApplyModal 
         item={applyModalData?.item}
         type={applyModalData?.type}
         onClose={() => setApplyModalData(null)}
       />
 
-      <AuthModal
+      <AuthModal 
         isOpen={authModalState.isOpen}
         initialMode={authModalState.mode}
         onClose={() => setAuthModalState({ isOpen: false, mode: 'login' })}
         onAuthSuccess={(userProfile) => setUser(userProfile)}
       />
     </div>
-  );
-}
-
-export default function App() {
-  return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
   );
 }

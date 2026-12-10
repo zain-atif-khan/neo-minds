@@ -1,15 +1,12 @@
 import React, { useState, useRef } from 'react';
 
 const NAV_ITEMS = [
-  { label: 'Home', path: '/' },
-  { label: 'Programs', path: '/programs' },
-  { label: 'Campus', path: '/campus' },
-  { label: 'Internships', path: '/internships' },
-  { label: 'Projects', path: '/projects' },
-  { label: 'Join', path: '/join' },
-  { label: 'About', path: '/about' },
-  { label: 'Contact', path: '/contact' },
-  { label: 'FAQ', path: '/faq' },
+  { label: 'Home', targetId: 'home', href: '#home' },
+  { label: 'Programs', targetId: 'programs', href: '#programs' },
+  { label: 'Campus', targetId: 'campus', href: '#campus' },
+  { label: 'Projects', targetId: 'projects', href: '#projects' },
+  { label: 'Internships', targetId: 'internships', href: '#internships' },
+  { label: 'About', targetId: 'about', href: '#about' },
 ];
 
 export default function FooterSection({ navigateTo }) {
@@ -17,13 +14,19 @@ export default function FooterSection({ navigateTo }) {
   const [bracketStyle, setBracketStyle] = useState({ top: 0, height: 0, opacity: 0 });
   const navContainerRef = useRef(null);
 
-  const handleNav = (path) => {
-    if (navigateTo) {
-      navigateTo(path);
-    } else if (typeof window !== 'undefined') {
-      window.location.href = path;
+  const handleNav = (targetId) => {
+    if (!targetId || targetId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const el = document.getElementById(targetId);
+    if (el) {
+      const navOffset = 75;
+      const targetPos = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
+      window.scrollTo({ top: targetPos, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleMouseEnter = (idx, e) => {
@@ -85,11 +88,11 @@ export default function FooterSection({ navigateTo }) {
                 <nav className="neo-footer-nav-list" aria-label="Footer navigation">
                   {NAV_ITEMS.map((item, idx) => (
                     <a
-                      key={item.path}
-                      href={item.path}
+                      key={item.targetId}
+                      href={item.href}
                       className={`neo-footer-link ${hoveredIdx === idx ? 'is-hovered' : ''}`}
                       onMouseEnter={(e) => handleMouseEnter(idx, e)}
-                      onClick={(e) => { e.preventDefault(); handleNav(item.path); }}
+                      onClick={(e) => { e.preventDefault(); handleNav(item.targetId); }}
                     >
                       {item.label}
                     </a>
@@ -240,42 +243,28 @@ export default function FooterSection({ navigateTo }) {
       <div className="neo-footer-mobile">
         {/* 1. Navigation at the top: Two centered rows */}
         <div className="neo-mobile-nav-block">
-          {/* Row 1: Home · Connect · Programs */}
+          {/* Row 1: Home · Programs · Campus */}
           <nav className="neo-mobile-nav-row" aria-label="Mobile Navigation Row 1">
             {NAV_ITEMS.slice(0, 3).map((item) => (
               <a
-                key={item.path}
-                href={item.path}
+                key={item.targetId}
+                href={item.href}
                 className="neo-mobile-nav-link"
-                onClick={(e) => { e.preventDefault(); handleNav(item.path); }}
+                onClick={(e) => { e.preventDefault(); handleNav(item.targetId); }}
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Row 2: Projects · Internships · Community */}
+          {/* Row 2: Projects · Internships · About */}
           <nav className="neo-mobile-nav-row" aria-label="Mobile Navigation Row 2">
             {NAV_ITEMS.slice(3, 6).map((item) => (
               <a
-                key={item.path}
-                href={item.path}
+                key={item.targetId}
+                href={item.href}
                 className="neo-mobile-nav-link"
-                onClick={(e) => { e.preventDefault(); handleNav(item.path); }}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Row 3: FAQ · About · Join */}
-          <nav className="neo-mobile-nav-row" aria-label="Mobile Navigation Row 3">
-            {NAV_ITEMS.slice(6, 9).map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                className="neo-mobile-nav-link"
-                onClick={(e) => { e.preventDefault(); handleNav(item.path); }}
+                onClick={(e) => { e.preventDefault(); handleNav(item.targetId); }}
               >
                 {item.label}
               </a>

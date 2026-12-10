@@ -180,3 +180,10 @@
   transform: translateY(-1px);
 }
 
+@media (max-width: 768px) {
+  .testimonials-title {
+    font-size: clamp(2.15rem, 8.2vw, 2.85rem);
+    line-height: 1.1;
+  }
+}
+

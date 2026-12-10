@@ -476,23 +476,27 @@
 @media (max-width: 768px) {
   .stack-roadmap-section {
     height: calc(100svh - 68px);
-    min-height: 520px;
-    padding: 18px 16px 22px;
+    min-height: 540px;
+    padding: 18px 16px 20px;
+    justify-content: flex-start;
   }
 
   .stack-roadmap-header {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .stack-roadmap-title {
-    font-size: clamp(1.65rem, 6.4vw, 2.1rem);
+    font-size: clamp(2rem, 7.6vw, 2.65rem);
+    line-height: 1.1;
   }
 
   .stack-roadmap-stage {
+    flex: 0 1 auto;
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
-    gap: 14px;
-    align-items: center;
+    grid-template-rows: auto auto;
+    gap: 18px;
+    align-items: start;
+    align-content: start;
   }
 
   .stack-negative-space {
@@ -500,14 +504,16 @@
   }
 
   .stack-blocks-zone {
-    padding-bottom: 10px;
-    align-items: flex-end;
+    height: auto;
+    padding: 10px 0 8px;
+    align-items: flex-start;
     justify-content: center;
   }
 
   .stack-blocks-anchor {
-    width: 132px;
+    width: 128px;
     height: 256px;
+    margin: 0 auto;
   }
 
   .stack-floor-glow {
@@ -582,10 +588,11 @@
   .stack-text-zone {
     height: auto;
     justify-content: center;
+    padding-top: 4px;
   }
 
   .stack-text-anchor {
-    min-height: 140px;
+    min-height: 118px;
     max-width: 100%;
     text-align: center;
   }
@@ -596,7 +603,7 @@
   }
 
   .stack-phase-heading {
-    font-size: clamp(1.75rem, 6.2vw, 2.2rem);
+    font-size: clamp(1.85rem, 6.8vw, 2.35rem);
   }
 
   .stack-phase-desc {

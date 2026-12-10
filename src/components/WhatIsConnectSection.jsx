@@ -71,8 +71,8 @@ export default function WhatIsConnectSection() {
 
     const ctx = gsap.context(() => {
       const isMobile = window.innerWidth <= 768;
-      const fallHeight = isMobile ? -400 : -640;
-      const pxPerUnit = isMobile ? 350 : 430;
+      const fallHeight = isMobile ? -260 : -640;
+      const pxPerUnit = isMobile ? 330 : 430;
 
       // ── STRICT INITIAL STATE: Empty stack & empty middle text ──
       boxes.forEach((box, i) => {

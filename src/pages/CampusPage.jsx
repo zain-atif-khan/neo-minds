@@ -1,14 +1,16 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import CampusNetworkSection from '../components/CampusNetworkSection';
-import CommunityNetworkingSection from '../components/CommunityNetworkingSection';
-import EventsSection from '../components/EventsSection';
 import SEOHead from '../components/SEOHead';
 import { PageHero, InlineFAQ, PageCTA } from '../components/PageSections';
-import { CAMPUS_PROGRAM_STEPS, AMBASSADOR_PERKS, ECOSYSTEM_FAQS } from '../data/ecosystemData';
+import {
+  CAMPUS_PROGRAM_STEPS,
+  AMBASSADOR_PERKS,
+  EVENTS,
+  ECOSYSTEM_FAQS,
+} from '../data/ecosystemData';
 import '../styles/pages.css';
 
-export default function CampusPage({ navigateTo, onSelectCollege }) {
+export default function CampusPage({ navigateTo }) {
   const campusSchema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -43,13 +45,7 @@ export default function CampusPage({ navigateTo, onSelectCollege }) {
         navigateTo={navigateTo}
       />
 
-      {/* Interactive Staggered Ladder: Community & Peer Collaboration */}
-      <CommunityNetworkingSection navigateTo={navigateTo} />
-
-      {/* Interactive Campus Network Carousel */}
-      <CampusNetworkSection navigateTo={navigateTo} onSelectCollege={onSelectCollege} />
-
-      {/* Campus Pillars Index (No Cards) */}
+      {/* Campus Pillars Index */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
@@ -143,8 +139,34 @@ export default function CampusPage({ navigateTo, onSelectCollege }) {
         </div>
       </section>
 
-      {/* Live Campus Events & Workshops */}
-      <EventsSection />
+      {/* Campus Workshops & Events List */}
+      <section className="nm-section">
+        <div className="nm-container">
+          <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
+            <h2 className="nm-h2">
+              Workshops & <span>campus events.</span>
+            </h2>
+            <p className="nm-body">
+              Scheduled hackathons, builder sprints, and technical masterclasses across partner campuses.
+            </p>
+          </div>
+
+          <div className="nm-list-rows">
+            {EVENTS.map((ev) => (
+              <div key={ev.id} className="nm-list-row">
+                <span className="nm-row-num">{ev.date}</span>
+                <div>
+                  <h3 className="nm-row-title">{ev.title}</h3>
+                  <p className="nm-inline-meta" style={{ marginTop: '0.35rem' }}>
+                    {ev.location} · {ev.time}
+                  </p>
+                </div>
+                <p className="nm-body">{ev.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <InlineFAQ faqs={ECOSYSTEM_FAQS.campus} />
 

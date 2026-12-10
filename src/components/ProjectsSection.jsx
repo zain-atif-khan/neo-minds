@@ -158,9 +158,8 @@ export default function ProjectsSection() {
       const total = cards.length;
       if (total === 0) return;
 
-      // Scroll distance calculated dynamically: generous breathing room for all 4 project sheets
-      // 4 cards * 650px = 2600px total pinned travel distance
-      const scrollDistance = total * 650;
+      // Scroll distance calculated dynamically from number of projects: crisp, tight stack transitions
+      const scrollDistance = total * 220;
 
       // Initial placement:
       // Card 0 starts active at front center (yPercent: 0, y: 0)
@@ -174,7 +173,6 @@ export default function ProjectsSection() {
         });
       });
 
-      // Master GSAP Timeline with explicit timing and intentional FINAL HOLD
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -183,17 +181,17 @@ export default function ProjectsSection() {
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
-          scrub: 0.5,
-          refreshPriority: 4,
+          scrub: 0.6,
           invalidateOnRefresh: true,
           onUpdate(self) {
             const p = self.progress;
+            // Accurately map progress to active project phase
             let phase = 0;
-            if (p < 0.25) {
+            if (p < 0.28) {
               phase = 0;
-            } else if (p < 0.52) {
+            } else if (p < 0.58) {
               phase = 1;
-            } else if (p < 0.78) {
+            } else if (p < 0.85) {
               phase = 2;
             } else {
               phase = 3;
@@ -204,45 +202,42 @@ export default function ProjectsSection() {
       });
 
       // Sequential physical stack transitions:
-      // Total timeline duration = 10.0 units
-      // Card 01 rests alone at front from 0.0 to 1.8
-      tl.to({}, { duration: 1.8 });
+      // Incoming card slides directly over the previous card to yPercent: 0.
+      // Once it arrives, it completely and 100% covers the previous card.
+      // ZERO opacity changes — all screenshots remain 100% solid & crisp.
 
-      // Phase 1 -> 2: Project 02 slides up to completely cover Project 01 (1.8 -> 3.2)
+      // Phase 1 -> 2: Project 02 slides up to completely cover Project 01
       if (cards[1]) {
-        tl.to(cards[1], {
-          yPercent: 0,
-          ease: 'power2.out',
-          duration: 1.4,
-        });
+        tl.to({}, { duration: 0.25 })
+          .to(
+            cards[1],
+            { yPercent: 0, ease: 'power2.out', duration: 1 },
+            '>'
+          );
       }
-      // Project 02 rests in front (3.2 -> 4.6)
-      tl.to({}, { duration: 1.4 });
 
-      // Phase 2 -> 3: Project 03 slides up to completely cover Project 02 (4.6 -> 6.0)
+      // Phase 2 -> 3: Project 03 slides up to completely cover Project 02
       if (cards[2]) {
-        tl.to(cards[2], {
-          yPercent: 0,
-          ease: 'power2.out',
-          duration: 1.4,
-        });
+        tl.to({}, { duration: 0.25 })
+          .to(
+            cards[2],
+            { yPercent: 0, ease: 'power2.out', duration: 1 },
+            '>'
+          );
       }
-      // Project 03 rests in front (6.0 -> 7.4)
-      tl.to({}, { duration: 1.4 });
 
-      // Phase 3 -> 4: Project 04 slides up over Project 03 (7.4 -> 8.5)
+      // Phase 3 -> 4: Project 04 slides up immediately over Project 03 (no dead gap)
       if (cards[3]) {
-        tl.to(cards[3], {
-          yPercent: 0,
-          ease: 'power2.out',
-          duration: 1.1,
-        });
+        tl.to({}, { duration: 0.25 })
+          .to(
+            cards[3],
+            { yPercent: 0, ease: 'power2.out', duration: 1 },
+            '>'
+          );
       }
 
-      // ── CRITICAL REQUIREMENT: INTENTIONAL FINAL HOLD ON PROJECT 04 (8.5 -> 10.0) ──
-      // Project 04 is 100% settled and stationary for the final 15% of scroll (~390px)!
-      // Section unpins ONLY AFTER the visitor has comfortably viewed the finished state!
-      tl.to({}, { duration: 1.5 });
+      // Final settle on Project 04
+      tl.to({}, { duration: 0.25 });
     });
 
     return () => mm.revert();
@@ -314,6 +309,7 @@ export default function ProjectsSection() {
         {/* ── SECTION HEADER (Shared, perfectly responsive) ── */}
         <div className="ps-header">
           <div className="ps-header-left">
+            <div className="ps-eyebrow">FEATURED PROJECTS</div>
             <h2 className="ps-heading">
               Real Projects.<br />
               Real <span className="ps-heading-blue">Impact.</span>
@@ -380,7 +376,9 @@ export default function ProjectsSection() {
                     />
                   </div>
                   <div className="ps-card-hover-pill">
+                    <span className="ps-hover-pulse" />
                     <span className="ps-hover-text">Inspect Specs & Breakdown</span>
+                    <ArrowUpRight size={13} className="ps-hover-arrow" />
                   </div>
                 </div>
                 <div className="ps-card-back" aria-hidden="true">
@@ -552,9 +550,7 @@ export default function ProjectsSection() {
                 <ul className="ps-modal-arch-list">
                   {selectedProject.architecture.map((item, idx) => (
                     <li key={idx} className="ps-modal-arch-item">
-                      <span className="ps-arch-num" style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: '0.75rem', fontWeight: 700, color: '#FF6A00', marginRight: '8px' }}>
-                        0{idx + 1}
-                      </span>
+                      <CheckCircle2 size={15} className="ps-arch-check" />
                       <span>{item}</span>
                     </li>
                   ))}

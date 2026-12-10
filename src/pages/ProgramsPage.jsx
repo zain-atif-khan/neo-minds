@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import ProgramsSection from '../components/ProgramsSection';
 import SEOHead from '../components/SEOHead';
 import { PageHero, InlineFAQ, PageCTA } from '../components/PageSections';
 import { PROGRAM_DETAILS, ECOSYSTEM_FAQS } from '../data/ecosystemData';
@@ -35,21 +34,15 @@ export default function ProgramsPage({ navigateTo }) {
         navigateTo={navigateTo}
       />
 
-      {/* Interactive BounceCards (Desktop) / Scroll-Stack (Mobile) Showcase */}
-      <ProgramsSection
-        navigateTo={navigateTo}
-        onSelectProgram={(program) => navigateTo(`/programs/${program.id}`)}
-      />
-
-      {/* Programs Typographic Index (Zero Cards) */}
+      {/* Verified Program Tracks */}
       <section className="nm-section">
         <div className="nm-container">
-          <div className="nm-editorial-split" style={{ marginBottom: '2.5rem' }}>
+          <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
             <h2 className="nm-h2">
               Program <span>tracks.</span>
             </h2>
             <p className="nm-body">
-              Select a track to inspect its syllabus modules, tools covered, weekly pace, and capstone build.
+              Select any track to inspect its weekly syllabus modules, tools covered, eligibility, and capstone build.
             </p>
           </div>
 
@@ -88,15 +81,13 @@ export default function ProgramsPage({ navigateTo }) {
         </div>
       </section>
 
-      {/* Direct Editorial Methodology */}
+      {/* Learning Methodology, Evaluation & Mentorship */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split">
-            <div>
-              <h2 className="nm-h2">
-                How learning turns into <span>capability.</span>
-              </h2>
-            </div>
+            <h2 className="nm-h2">
+              How learning turns into <span>capability.</span>
+            </h2>
 
             <div className="nm-prose-stack">
               <p className="nm-body">

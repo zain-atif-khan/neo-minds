@@ -175,6 +175,7 @@ export default function InternshipsSection({
         {/* SECTION HEADER — Preserved Editorial Intro */}
         <div className="fg-header">
           <div className="fg-header-left">
+            <div className="fg-eyebrow">THE QUALIFICATION PROCESS</div>
             <h2 className="fg-heading">
               Internships that move you <span className="fg-heading-blue">forward.</span>
             </h2>
@@ -276,9 +277,12 @@ export default function InternshipsSection({
                         {gate.step}
                       </div>
 
-                      {/* Heading + Subtitle */}
+                      {/* Eyebrow + Huge Heading + Subtitle */}
                       <div className="ig-header-area">
-                        <h3 className="ig-gate-title">{gate.step}. {gate.name}</h3>
+                        <div className="ig-gate-eyebrow">
+                          GATE {gate.step} / 05 — {progression.toUpperCase()}
+                        </div>
+                        <h3 className="ig-gate-title">{gate.name}</h3>
                         <div className="ig-gate-subject">{gate.subject}</div>
                       </div>
 
@@ -305,7 +309,7 @@ export default function InternshipsSection({
                         {/* Right Column: Stage Status & Actions */}
                         <div className="ig-right-col">
                           <div className="ig-status-block">
-                            <div className="ig-status-label">Stage Status</div>
+                            <div className="ig-status-eyebrow">STAGE STATUS</div>
                             <div className="ig-status-headline">
                               {idx === 1 && !hasCompletedAssessment
                                 ? 'NOT ASSESSED'
@@ -465,9 +469,12 @@ export default function InternshipsSection({
                       {gate.step}
                     </div>
 
-                    {/* Gate Heading */}
+                    {/* Eyebrow & Gate Heading */}
                     <div className="ig-mobile-header">
-                      <h3 className="ig-mobile-title">{gate.step}. {gate.name}</h3>
+                      <div className="ig-mobile-eyebrow">
+                        GATE {gate.step} / 05 — {progression.toUpperCase()}
+                      </div>
+                      <h3 className="ig-mobile-title">{gate.name}</h3>
                       <div className="ig-mobile-subject">{gate.subject}</div>
                     </div>
 
@@ -477,7 +484,7 @@ export default function InternshipsSection({
                         <path
                           d="M 0,7 C 60,13 120,1 180,7 C 240,13 300,1 360,7"
                           fill="none"
-                          stroke="#FF6A00"
+                          stroke="#1677FF"
                           strokeWidth="2"
                           strokeLinecap="round"
                         />
@@ -506,7 +513,7 @@ export default function InternshipsSection({
 
                     {/* Status Box */}
                     <div className="ig-mobile-status-block">
-                      <div className="ig-mobile-status-label">Stage Status</div>
+                      <div className="ig-mobile-status-eyebrow">STAGE STATUS</div>
                       <div className="ig-mobile-status-headline">
                         {idx === 1 && !hasCompletedAssessment
                           ? 'NOT ASSESSED'

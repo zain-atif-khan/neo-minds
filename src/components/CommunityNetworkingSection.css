@@ -237,6 +237,11 @@
     margin-bottom: 36px;
   }
 
+  .networking-title {
+    font-size: clamp(2.15rem, 8.2vw, 2.85rem);
+    line-height: 1.1;
+  }
+
   .ladder-step--1 { --ladder-offset: 0%; }
   .ladder-step--2 { --ladder-offset: 6%; }
   .ladder-step--3 { --ladder-offset: 12%; }
@@ -247,7 +252,7 @@
   }
 
   .ladder-row-title {
-    font-size: clamp(1.18rem, 4.6vw, 1.55rem);
+    font-size: clamp(1.32rem, 5.2vw, 1.7rem);
     letter-spacing: -0.02em;
     max-width: calc(100% - var(--ladder-offset));
   }

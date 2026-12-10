@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import ProjectsSection from '../components/ProjectsSection';
 import SEOHead from '../components/SEOHead';
 import { PageHero, PageCTA } from '../components/PageSections';
 import { DETAILED_PROJECTS } from '../data/ecosystemData';
@@ -8,7 +7,7 @@ import '../styles/pages.css';
 
 const CATEGORIES = ['All', 'AI & Automation', 'Software & Analytics', 'Web & Applications'];
 
-export default function ProjectsPage({ navigateTo, onOpenDemo }) {
+export default function ProjectsPage({ navigateTo }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const filtered =
@@ -43,9 +42,6 @@ export default function ProjectsPage({ navigateTo, onOpenDemo }) {
         secondaryCta={{ label: 'Explore Internships', path: '/internships' }}
         navigateTo={navigateTo}
       />
-
-      {/* Interactive Stacked Showcase (Desktop GSAP Stack + Mobile Swipe Showcase) */}
-      <ProjectsSection navigateTo={navigateTo} onOpenDemo={onOpenDemo} />
 
       {/* Categorized Project Showcase Directory */}
       <section className="nm-section">

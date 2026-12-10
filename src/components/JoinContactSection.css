@@ -378,6 +378,13 @@
   }
 }
 
+@media (max-width: 768px) {
+  .join-title {
+    font-size: clamp(2.2rem, 8.4vw, 2.9rem);
+    line-height: 1.1;
+  }
+}
+
 @media (max-width: 600px) {
   .join-field-row {
     grid-template-columns: 1fr;
