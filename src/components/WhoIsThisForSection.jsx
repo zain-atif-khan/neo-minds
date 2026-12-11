@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import WhoIsThisForMobileCube from './WhoIsThisForMobileCube';
 import './WhoIsThisForSection.css';
 
 if (typeof window !== 'undefined') {
@@ -90,6 +91,27 @@ export default function WhoIsThisForSection({ navigateTo }) {
   const stopProgressRef = useRef([0, 0.22, 0.44, 0.66, 0.88]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mql = window.matchMedia('(max-width: 768px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    if (mql.addEventListener) {
+      mql.addEventListener('change', onChange);
+    } else {
+      mql.addListener(onChange);
+    }
+    return () => {
+      if (mql.removeEventListener) {
+        mql.removeEventListener('change', onChange);
+      } else {
+        mql.removeListener(onChange);
+      }
+    };
+  }, []);
 
   const handleAction = (link, e) => {
     e.preventDefault();
@@ -113,6 +135,7 @@ export default function WhoIsThisForSection({ navigateTo }) {
   };
 
   useLayoutEffect(() => {
+    if (isMobile) return;
     const section = sectionRef.current;
     const viewport = viewportRef.current;
     const track = trackRef.current;
@@ -295,36 +318,123 @@ export default function WhoIsThisForSection({ navigateTo }) {
       };
     });
 
-    // ── MOBILE (<= 768px): Compact Vertical Selector + Sequential Scroll Highlight ──
+    // ── MOBILE (<= 768px): Dedicated Scrubbed GSAP Vertical Selector + Smooth Panel Transitions ──
     mm.add('(max-width: 768px)', () => {
       stRef.current = null;
       gsap.set(track, { y: 0 });
-      items.forEach((item) => gsap.set(item, { clearProps: 'opacity,scale' }));
-      panels.forEach((panel) => gsap.set(panel, { clearProps: 'all' }));
+      items.forEach((item, i) => {
+        gsap.set(item, {
+          opacity: i === 0 ? 1 : 0.55,
+          scale: 1,
+          transformOrigin: 'left center',
+        });
+      });
 
-      const stMob = ScrollTrigger.create({
-        trigger: section,
-        start: 'top 70px',
-        end: '+=1100',
-        pin: true,
-        pinSpacing: true,
-        anticipatePin: 1,
-        scrub: 0.4,
-        refreshPriority: 7,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const p = Math.max(0, Math.min(1, self.progress));
-          const animP = Math.min(1, p / 0.85);
-          const idx = Math.min(4, Math.floor(animP * 5));
-          setActiveIndex((prev) => (prev !== idx ? idx : prev));
+      panels.forEach((panel, i) => {
+        const isFirst = i === 0;
+        const heading = panel.querySelector('.selector-content-heading');
+        const summary = panel.querySelector('.selector-content-desc');
+        const benefits = panel.querySelectorAll('.selector-benefit-item');
+        const cta = panel.querySelector('.selector-cta-wrap');
+
+        gsap.set(panel, {
+          autoAlpha: isFirst ? 1 : 0,
+          pointerEvents: isFirst ? 'auto' : 'none',
+        });
+
+        if (isFirst) {
+          gsap.set([heading, summary, benefits, cta], { opacity: 1, y: 0 });
+        } else {
+          gsap.set(heading, { opacity: 0, y: 12 });
+          gsap.set(summary, { opacity: 0, y: 10 });
+          gsap.set(benefits, { opacity: 0, y: 8 });
+          gsap.set(cta, { opacity: 0, y: 6 });
+        }
+      });
+
+      const stepDur = 1.0;
+      const holdDur = 0.55;
+      const mobStops = [];
+
+      const tlMob = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 68px',
+          end: () => `+=${Math.round(tlMob.duration() * 240)}`,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          scrub: 0.45,
+          refreshPriority: 7,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const stops = stopProgressRef.current;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            for (let k = 0; k < stops.length; k++) {
+              const d = Math.abs(p - stops[k]);
+              if (d < bestDist) {
+                bestDist = d;
+                bestIdx = k;
+              }
+            }
+            setActiveIndex((prev) => (prev !== bestIdx ? bestIdx : prev));
+          },
         },
       });
 
-      stRef.current = stMob;
-      stopProgressRef.current = [0, 0.2, 0.4, 0.6, 0.8];
+      stRef.current = tlMob.scrollTrigger;
+
+      // Hold Audience 01 briefly on entry
+      mobStops.push(0);
+      tlMob.to({}, { duration: 0.4 });
+
+      for (let i = 0; i < AUDIENCES.length - 1; i++) {
+        const tStart = tlMob.duration();
+        const prevPanel = panels[i];
+        const nextPanel = panels[i + 1];
+
+        const prevHeading = prevPanel.querySelector('.selector-content-heading');
+        const prevSummary = prevPanel.querySelector('.selector-content-desc');
+        const prevBenefits = prevPanel.querySelectorAll('.selector-benefit-item');
+        const prevCta = prevPanel.querySelector('.selector-cta-wrap');
+
+        const nextHeading = nextPanel.querySelector('.selector-content-heading');
+        const nextSummary = nextPanel.querySelector('.selector-content-desc');
+        const nextBenefits = nextPanel.querySelectorAll('.selector-benefit-item');
+        const nextCta = nextPanel.querySelector('.selector-cta-wrap');
+
+        // Sequential selector highlight transition
+        tlMob
+          .to(items[i], { opacity: 0.55, duration: stepDur * 0.45, ease: 'power2.out' }, tStart)
+          .to(items[i + 1], { opacity: 1, duration: stepDur * 0.45, ease: 'power2.out' }, tStart + stepDur * 0.25);
+
+        // Previous audience info fades out upward
+        tlMob
+          .to(prevHeading, { opacity: 0, y: -10, duration: 0.26, ease: 'power2.in' }, tStart)
+          .to([prevSummary, prevBenefits, prevCta], { opacity: 0, y: -6, duration: 0.24, ease: 'power2.in' }, tStart + 0.06)
+          .set(prevPanel, { autoAlpha: 0, pointerEvents: 'none' }, tStart + 0.34);
+
+        // Next audience info reveals below sticky selector
+        const enterStart = tStart + 0.36;
+        tlMob
+          .set(nextPanel, { autoAlpha: 1, pointerEvents: 'auto' }, enterStart)
+          .fromTo(nextHeading, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }, enterStart)
+          .fromTo(nextSummary, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' }, enterStart + 0.1)
+          .fromTo(nextBenefits, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.26, stagger: 0.05, ease: 'power2.out' }, enterStart + 0.2)
+          .fromTo(nextCta, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power2.out' }, enterStart + 0.36);
+
+        mobStops.push(tStart + stepDur * 0.85);
+
+        const isLast = i + 1 === AUDIENCES.length - 1;
+        tlMob.to({}, { duration: isLast ? 0.9 : holdDur });
+      }
+
+      const totalMobDur = tlMob.duration();
+      stopProgressRef.current = mobStops.map((t) => Number((t / totalMobDur).toFixed(4)));
 
       return () => {
-        stMob.kill();
         stRef.current = null;
       };
     });
@@ -332,16 +442,11 @@ export default function WhoIsThisForSection({ navigateTo }) {
     return () => {
       mm.revert();
     };
-  }, []);
+  }, [isMobile]);
 
-  // Sync mobile active panel visibility via state when on mobile
-  useEffect(() => {
-    if (typeof window === 'undefined' || window.innerWidth > 768) return;
-    const panels = panelRefs.current.filter(Boolean);
-    panels.forEach((panel, i) => {
-      panel.classList.toggle('is-mobile-active', i === activeIndex);
-    });
-  }, [activeIndex]);
+  if (isMobile) {
+    return <WhoIsThisForMobileCube navigateTo={navigateTo} />;
+  }
 
   return (
     <section className="who-selector-section" id="who-is-this-for" ref={sectionRef}>

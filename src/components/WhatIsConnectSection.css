@@ -37,9 +37,9 @@
 }
 
 .stack-roadmap-title {
-  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 3.4vw, 3.1rem);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.14;
   color: #ffffff;
@@ -375,9 +375,9 @@
 }
 
 .stack-phase-heading {
-  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.5rem, 4.3vw, 3.9rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #ffffff;
@@ -397,6 +397,10 @@
 .stack-negative-space {
   width: 100%;
   height: 100%;
+}
+
+.stack-mobile-heading-slot {
+  display: none;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -477,24 +481,56 @@
   .stack-roadmap-section {
     height: calc(100svh - 68px);
     min-height: 540px;
-    padding: 18px 16px 20px;
+    padding: 16px 16px 20px;
     justify-content: flex-start;
   }
 
   .stack-roadmap-header {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .stack-roadmap-title {
     font-size: clamp(2rem, 7.6vw, 2.65rem);
-    line-height: 1.1;
+    line-height: 1.08;
+  }
+
+  /* Fixed-height upper slot for every phase heading (prevents vertical shift across 1-line & 2-line titles) */
+  .stack-mobile-heading-slot {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 68px;
+    min-height: 68px;
+    margin-top: 28px;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+  }
+
+  .stack-mobile-heading-item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    will-change: transform, opacity;
+  }
+
+  .stack-mobile-heading-item .stack-phase-heading {
+    font-size: clamp(1.65rem, 6.2vw, 2.15rem);
+    line-height: 1.12;
+  }
+
+  /* Hide inline heading inside lower description zone on mobile */
+  .stack-text-zone .stack-phase-heading {
+    display: none;
   }
 
   .stack-roadmap-stage {
     flex: 0 1 auto;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    gap: 18px;
+    gap: 22px;
     align-items: start;
     align-content: start;
   }
@@ -505,7 +541,7 @@
 
   .stack-blocks-zone {
     height: auto;
-    padding: 10px 0 8px;
+    padding: 6px 0 8px;
     align-items: flex-start;
     justify-content: center;
   }
@@ -588,11 +624,10 @@
   .stack-text-zone {
     height: auto;
     justify-content: center;
-    padding-top: 4px;
   }
 
   .stack-text-anchor {
-    min-height: 118px;
+    min-height: 96px;
     max-width: 100%;
     text-align: center;
   }
@@ -603,7 +638,7 @@
   }
 
   .stack-phase-heading {
-    font-size: clamp(1.85rem, 6.8vw, 2.35rem);
+    font-size: clamp(1.75rem, 6.2vw, 2.2rem);
   }
 
   .stack-phase-desc {

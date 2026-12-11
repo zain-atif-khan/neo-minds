@@ -167,8 +167,8 @@ const InfiniteMenu = ({
   intro = true,
   showInfo = true,
   renderInfo,
-  theme = 'light',
-  accentColor = '#1677FF',
+  theme = 'dark',
+  accentColor = '#FF6A00',
   backgroundColor = 'transparent',
   onActiveChange,
   onItemClick,
@@ -848,9 +848,9 @@ const InfiniteMenu = ({
   });
 
   const current = items.length ? items[active % items.length] : null;
-  const ink = settings.theme === 'light' ? '#0B1736' : '#ffffff';
-  const accent = accentColor || '#1677FF';
-  const onAccent = luminance(accent) > 0.5 ? '#0B1736' : '#ffffff';
+  const ink = '#F5F5F5';
+  const accent = accentColor || '#FF6A00';
+  const onAccent = '#FFFFFF';
   const hasAction = Boolean(current?.link || onItemClick);
 
   const handleAction = event => {

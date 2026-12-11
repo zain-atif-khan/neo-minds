@@ -74,8 +74,8 @@ void main() {
 `;
 
 export default function MagicRings({
-  color = '#1677FF',
-  colorTwo = '#42fcff',
+  color = '#FF6A00',
+  colorTwo = '#FF9933',
   speed = 1,
   ringCount = 6,
   attenuation = 10,

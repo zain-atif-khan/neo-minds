@@ -40,9 +40,9 @@
 }
 
 .join-title {
-  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.2vw, 3.8rem);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: #FFFFFF;
@@ -332,9 +332,9 @@
 }
 
 .success-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
-  font-weight: 500;
+  font-weight: 700;
   color: #FFFFFF;
   margin: 0 0 12px 0;
 }
@@ -375,13 +375,6 @@
   .join-container {
     grid-template-columns: 1fr;
     gap: 48px;
-  }
-}
-
-@media (max-width: 768px) {
-  .join-title {
-    font-size: clamp(2.2rem, 8.4vw, 2.9rem);
-    line-height: 1.1;
   }
 }
 

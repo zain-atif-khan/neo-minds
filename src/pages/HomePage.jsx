@@ -1,32 +1,90 @@
 import React from 'react';
+import SEOHead from '../components/SEOHead';
+
+// Section 01: Hero
 import HeroSection from '../components/HeroSection';
-import HowItWorksSection from '../components/HowItWorksSection';
+
+// Section 02: The Five-Phase Engineering Roadmap
+import WhatIsConnectSection from '../components/WhatIsConnectSection';
+
+// Section 03: Who Is This For?
+import WhoIsThisForSection from '../components/WhoIsThisForSection';
+
+// Section 05: Programs
 import ProgramsSection from '../components/ProgramsSection';
-import CampusNetworkSection from '../components/CampusNetworkSection';
+
+// Section 07: Featured Projects
 import ProjectsSection from '../components/ProjectsSection';
+
+// Section 08: Internships (5-Gate Journey)
 import InternshipsSection from '../components/InternshipsSection';
+
+// Section 09: Student & Ambassador Pathways
 import ApplicationSection from '../components/ApplicationSection';
-import EventsSection from '../components/EventsSection';
+
+// Section 10: Networking
+import CommunityNetworkingSection from '../components/CommunityNetworkingSection';
+
+// Section 11: Real Activity Gallery
+import CommunityGallerySection from '../components/CommunityGallerySection';
+
+// Section 12: Testimonials
+import CommunityTestimonialsSection from '../components/CommunityTestimonialsSection';
+
+// Section 13: Frequently Asked Questions
+import FAQSection from '../components/FAQSection';
+
+// Section 14: About Neo Minds (3 Core Principles)
 import AboutSection from '../components/AboutSection';
 
-export default function HomePage({ 
-  navigateTo, 
+// Section 15: Contact / Application Form
+import JoinContactSection from '../components/JoinContactSection';
+
+export default function HomePage({
+  navigateTo,
   openJoinModal,
-  onSelectCollege, 
-  onSelectProgram, 
-  onOpenDemo, 
-  onOpenAssessmentModal, 
+  onSelectProgram,
+  onOpenDemo,
   onApplyInternship,
+  hasCompletedAssessment,
   currentScore,
   skillBreakdown,
-  hasCompletedAssessment,
-  onHeroAnimationComplete
+  onOpenAssessmentModal,
+  onHeroAnimationComplete,
 }) {
+  const homeSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Neo Minds Tech Hub',
+    url: 'https://neominds.dev/',
+    description:
+      'Neo Minds helps students build practical technology skills, work on real-world projects and explore industry opportunities through structured learning and campus communities.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Neo Minds Tech Hub',
+      url: 'https://neominds.dev/',
+      logo: 'https://neominds.dev/images/neo_minds_logo.png',
+      sameAs: [
+        'https://www.linkedin.com/company/neomindstechhub/',
+        'https://www.instagram.com/neomindstechhub',
+        'https://x.com/neomindstechhub',
+        'https://github.com/neomindstechhub/',
+      ],
+    },
+  };
+
   return (
     <div className="home-page" id="home">
-      {/* 01 — HOME HERO */}
-      <HeroSection 
-        navigateTo={navigateTo} 
+      <SEOHead
+        title="Neo Minds Tech Hub | Practical Learning, Projects & Career Opportunities"
+        description="Neo Minds helps students build practical technology skills, work on real-world projects and explore industry opportunities through structured learning and campus communities."
+        canonicalUrl="/"
+        schema={homeSchema}
+      />
+
+      {/* ── 01. HERO ── */}
+      <HeroSection
+        navigateTo={navigateTo}
         openJoinModal={openJoinModal}
         onOpenHowItWorks={() => {
           const el = document.getElementById('how-it-works');
@@ -35,44 +93,53 @@ export default function HomePage({
         onHeroAnimationComplete={onHeroAnimationComplete}
       />
 
-      {/* 02 — HOW IT WORKS / NEO MINDS LEARNING PATHWAY */}
-      <HowItWorksSection navigateTo={navigateTo} />
+      {/* ── 02. THE FIVE-PHASE ENGINEERING ROADMAP ── */}
+      <WhatIsConnectSection navigateTo={navigateTo} />
 
-      {/* 03 — PROGRAMS */}
-      <ProgramsSection 
-        navigateTo={navigateTo} 
-        onSelectProgram={onSelectProgram} 
+      {/* ── 03. WHO IS THIS FOR? ── */}
+      <WhoIsThisForSection navigateTo={navigateTo} />
+
+      {/* ── 05. PROGRAMS ── */}
+      <ProgramsSection
+        navigateTo={navigateTo}
+        onSelectProgram={onSelectProgram || (() => navigateTo('/programs'))}
       />
 
-      {/* 04 — CAMPUS / COLLEGE CATALOGUE */}
-      <CampusNetworkSection 
-        navigateTo={navigateTo} 
-        onSelectCollege={onSelectCollege} 
+      {/* ── 07. FEATURED PROJECTS ── */}
+      <ProjectsSection
+        navigateTo={navigateTo}
+        onOpenDemo={onOpenDemo}
       />
 
-      {/* 05 — FEATURED PROJECTS */}
-      <ProjectsSection 
-        navigateTo={navigateTo} 
-        onOpenDemo={onOpenDemo} 
-      />
-
-      {/* 06 — FROM STUDENT TO INDUSTRY / INTERNSHIPS */}
-      <InternshipsSection 
-        navigateTo={navigateTo} 
-        onApplyInternship={onApplyInternship} 
+      {/* ── 08. INTERNSHIPS (5-GATE JOURNEY) ── */}
+      <InternshipsSection
+        navigateTo={navigateTo}
+        onApplyInternship={onApplyInternship}
         hasCompletedAssessment={hasCompletedAssessment}
         currentScore={currentScore}
         skillBreakdown={skillBreakdown}
         onOpenAssessmentModal={onOpenAssessmentModal}
       />
 
-      {/* 07 — AMBASSADOR + STUDENT APPLICATION */}
+      {/* ── 09. STUDENT & AMBASSADOR PATHWAYS ── */}
       <ApplicationSection />
 
-      {/* 09 — EVENTS & WORKSHOPS (What's happening at Neo Minds) */}
-      <EventsSection />
+      {/* ── 10. NETWORKING ── */}
+      <CommunityNetworkingSection navigateTo={navigateTo} />
 
-      {/* 10 — ABOUT NEO MINDS */}
+      {/* ── 11. GALLERY (REAL ACTIVITIES) ── */}
+      <CommunityGallerySection />
+
+      {/* ── 12. TESTIMONIALS ── */}
+      <CommunityTestimonialsSection />
+
+      {/* ── 13. FREQUENTLY ASKED QUESTIONS ── */}
+      <FAQSection navigateTo={navigateTo} />
+
+      {/* ── 14. CONTACT / APPLICATION FORM ── */}
+      <JoinContactSection />
+
+      {/* ── 15. ABOUT NEO MINDS ── */}
       <AboutSection onOpenJoinModal={openJoinModal} />
     </div>
   );

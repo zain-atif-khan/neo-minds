@@ -1,9 +1,11 @@
 import React from 'react';
+import AboutSection from '../components/AboutSection';
+import WhatIsConnectSection from '../components/WhatIsConnectSection';
 import SEOHead from '../components/SEOHead';
 import { PageHero, PageCTA } from '../components/PageSections';
 import '../styles/pages.css';
 
-export default function AboutPage({ navigateTo }) {
+export default function AboutPage({ navigateTo, openJoinModal }) {
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
@@ -32,7 +34,7 @@ export default function AboutPage({ navigateTo }) {
         navigateTo={navigateTo}
       />
 
-      {/* Vision, Mission & Skills Gap */}
+      {/* Vision, Mission & Skills Gap (Direct Editorial Prose, Zero Cards) */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split">
@@ -55,45 +57,13 @@ export default function AboutPage({ navigateTo }) {
         </div>
       </section>
 
-      {/* Engineering Philosophy */}
-      <section className="nm-section">
-        <div className="nm-container">
-          <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
-            <h2 className="nm-h2">
-              Our engineering <span>philosophy.</span>
-            </h2>
-            <p className="nm-body">
-              Three core principles guide how cohorts learn, build, and transition into industry teams.
-            </p>
-          </div>
+      {/* Existing 3-Principle Philosophy Section (Preserves Mobile Horizontal GSAP Scroll) */}
+      <AboutSection onOpenJoinModal={openJoinModal || (() => navigateTo('/join'))} />
 
-          <div className="nm-list-rows">
-            <div className="nm-list-row">
-              <span className="nm-row-num">01</span>
-              <h3 className="nm-row-title">Practical Over Theory</h3>
-              <p className="nm-body">
-                Colleges teach computer science foundations, while industry runs on modern stacks: autonomous workflows, vector systems, and production serverless architectures.
-              </p>
-            </div>
-            <div className="nm-list-row">
-              <span className="nm-row-num">02</span>
-              <h3 className="nm-row-title">Proof Over Resumes</h3>
-              <p className="nm-body">
-                Resumes with textbook bullet points do not convince modern engineering teams. Real code repositories, live hosted applications, and diagnostic skill benchmarks speak louder.
-              </p>
-            </div>
-            <div className="nm-list-row">
-              <span className="nm-row-num">03</span>
-              <h3 className="nm-row-title">Campus to Career</h3>
-              <p className="nm-body">
-                By partnering directly with collegiate chapters and vetted tech employers, we build direct pipeline relationships where students move from learning to verified internship evaluations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Existing Cardboard Box-Drop Roadmap / Connect Architecture */}
+      <WhatIsConnectSection navigateTo={navigateTo} />
 
-      {/* Four Ecosystem Pillars */}
+      {/* Four Ecosystem Pillars (Clean Divider Rows) */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>

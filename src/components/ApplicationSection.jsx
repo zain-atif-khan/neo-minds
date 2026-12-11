@@ -1,4 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 // ─── DATA ─────────────────────────────────────────────────────────
@@ -27,10 +28,17 @@ function ApplicationModal({ type, onClose }) {
   const [formData, setFormData] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   const handleChange = (field, value) => setFormData(prev => ({ ...prev, [field]: value }));
   const handleSubmit = (e) => { e.preventDefault(); setSubmitted(true); };
 
-  return (
+  const modalContent = (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-card" onClick={e => e.stopPropagation()} style={{ maxWidth: '580px' }}>
         <button className="modal-close-btn" onClick={onClose} aria-label="Close">
@@ -39,9 +47,6 @@ function ApplicationModal({ type, onClose }) {
 
         {!submitted ? (
           <div>
-            <div className="kicker">
-              {isStudent ? 'STUDENT APPLICATION' : 'AMBASSADOR APPLICATION'}
-            </div>
             <h3 style={{ fontSize: '1.55rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.25rem', lineHeight: 1.2 }}>
               {isStudent ? 'Start building your skills.' : 'Lead Neo Minds on your campus.'}
             </h3>
@@ -128,7 +133,7 @@ function ApplicationModal({ type, onClose }) {
           </div>
         ) : (
           <div style={{ textAlign: 'center', padding: '2.5rem 1rem' }}>
-            <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#ECFDF5', color: '#059669',
+            <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'rgba(16, 185, 129, 0.14)', color: '#34D399',
               display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem auto' }}>
               <CheckCircle2 size={36} />
             </div>
@@ -145,6 +150,8 @@ function ApplicationModal({ type, onClose }) {
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 }
 
 // ─── PATHWAY ITEMS — shared renderer ────────────────────────────────
@@ -171,18 +178,12 @@ function PathwayStage({ activePathway }) {
       {/* ── STUDENT PATHWAY ── */}
       <div className={`prz-panel prz-panel--student ${showStudent ? 'prz-panel--visible' : 'prz-panel--hidden'}`}
         aria-hidden={!showStudent}>
-        <div className="prz-eyebrow">
-          STUDENT PATHWAY
-        </div>
         <PathwayItems items={STUDENT_PATH} />
       </div>
 
       {/* ── AMBASSADOR PATHWAY ── */}
       <div className={`prz-panel prz-panel--ambassador ${!showStudent ? 'prz-panel--visible' : 'prz-panel--hidden'}`}
         aria-hidden={showStudent}>
-        <div className="prz-eyebrow">
-          AMBASSADOR PATHWAY
-        </div>
         <PathwayItems items={AMBASSADOR_PATH} />
       </div>
     </div>
@@ -238,10 +239,9 @@ export default function ApplicationSection() {
           {/* ── Section Header + Editorial Composition ── */}
           <div className="app-header-grid">
             <div className="app-section-header">
-              <div className="kicker">JOIN NEO MINDS</div>
               <h2 className="app-section-headline editorial-serif">
                 Build skills.<br />
-                <span style={{ color: '#1677FF' }}>Join the movement.</span>
+                <span style={{ color: '#FF6A00' }}>Join the movement.</span>
               </h2>
               <p className="app-section-desc">
                 Develop practical, industry-ready skills through projects, assessments, and real opportunities.
@@ -258,10 +258,6 @@ export default function ApplicationSection() {
                 onMouseLeave={() => setActiveZone(null)}
               >
                 <span className="editorial-bg-num" aria-hidden="true">01</span>
-                <div className="editorial-kicker-label">
-                  <span className="editorial-indicator-dot" />
-                  FOR STUDENTS
-                </div>
                 <div className="editorial-dominant-word">BUILD</div>
                 <div className="editorial-scatter-cloud">
                   <div className="scatter-row scatter-row--1">
@@ -281,10 +277,6 @@ export default function ApplicationSection() {
                 onMouseLeave={() => setActiveZone(null)}
               >
                 <span className="editorial-bg-num" aria-hidden="true">02</span>
-                <div className="editorial-kicker-label">
-                  <span className="editorial-indicator-dot" />
-                  FOR AMBASSADORS
-                </div>
                 <div className="editorial-dominant-word">LEAD</div>
                 <div className="editorial-scatter-cloud">
                   <div className="scatter-row scatter-row--1">
@@ -321,7 +313,6 @@ export default function ApplicationSection() {
               <div className="app-pathway-index">01</div>
               <div className="app-pathway-divider" />
               <div className="app-pathway-body">
-                <div className="app-pathway-label">STUDENTS</div>
                 <h3 className="app-pathway-title">
                   Start building<br />your skills.
                 </h3>
@@ -354,7 +345,6 @@ export default function ApplicationSection() {
                 style={{ transform: `translate3d(${dotOffset.x}px, ${dotOffset.y}px, 0)` }}
               >
                 <span className="app-rule-dot" />
-                <span className="app-rule-dot-glow" />
               </div>
               <div className="app-rule-line app-rule-line--bottom" />
             </div>
@@ -375,7 +365,6 @@ export default function ApplicationSection() {
               <div className="app-pathway-index">02</div>
               <div className="app-pathway-divider" />
               <div className="app-pathway-body">
-                <div className="app-pathway-label">AMBASSADORS</div>
                 <h3 className="app-pathway-title">
                   Lead Neo Minds<br />on your campus.
                 </h3>

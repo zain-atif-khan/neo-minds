@@ -66,8 +66,8 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: #0B1736;
-  box-shadow: 0 10px 28px rgba(11, 23, 54, 0.16);
+  background: #111111;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
 }
 
 .circular-carousel__photo {
@@ -122,16 +122,16 @@
   justify-content: space-between;
   gap: 1.25rem;
   padding: 0.65rem 1.4rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  background: rgba(17, 17, 17, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(22, 119, 255, 0.14);
-  box-shadow: 0 8px 24px rgba(11, 23, 54, 0.08);
+  border: 1px solid rgba(255, 106, 0, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   z-index: 10;
   pointer-events: none;
   font-family: var(--font-sans, sans-serif);
-  color: #0B1736;
+  color: #F5F5F5;
   max-width: calc(100% - 2rem);
   box-sizing: border-box;
 }
@@ -151,7 +151,7 @@
 .circular-carousel__subtitle {
   font-weight: 500;
   font-size: 0.76rem;
-  color: #64748B;
+  color: #CCCCCC;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -164,7 +164,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.8rem;
   font-weight: 700;
-  color: #1677FF;
+  color: #FF6A00;
   flex-shrink: 0;
 }
 

@@ -60,12 +60,14 @@ export default function WhatIsConnectSection() {
   const boxRefs = useRef([]);
   const flapRefs = useRef([]); // Array of { front, back, left, right }
   const textRefs = useRef([]);
+  const mobileHeadingRefs = useRef([]);
 
   useEffect(() => {
     const section = sectionRef.current;
     const floorGlow = floorGlowRef.current;
     const boxes = boxRefs.current.filter(Boolean);
     const texts = textRefs.current.filter(Boolean);
+    const mobileHeadings = mobileHeadingRefs.current.filter(Boolean);
 
     if (!section || boxes.length < 4 || texts.length < 4) return;
 
@@ -101,6 +103,13 @@ export default function WhatIsConnectSection() {
         opacity: 0,
         y: 22,
       });
+
+      if (mobileHeadings.length > 0) {
+        gsap.set(mobileHeadings, {
+          opacity: 0,
+          y: 10,
+        });
+      }
 
       // ── MASTER COORDINATED GSAP TIMELINE + SCROLLTRIGGER ──
       const tl = gsap.timeline({
@@ -182,21 +191,28 @@ export default function WhatIsConnectSection() {
       // ── SCROLL 01: BOX 01 FALLS -> FLAPS SETTLE -> STUDENTS APPEARS ──
       const land1 = addBoxDrop(0, 0.04, true);
       tl.to(texts[0], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land1 + 0.32);
+      if (mobileHeadings[0]) tl.to(mobileHeadings[0], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land1 + 0.32);
 
       // ── SCROLL 02: STUDENTS EXITS -> BOX 02 FALLS -> FLAPS SETTLE -> CAMPUS CHAPTERS APPEARS ──
       tl.to(texts[0], { opacity: 0, y: -16, duration: 0.36, ease: 'power2.in' }, 2.15);
+      if (mobileHeadings[0]) tl.to(mobileHeadings[0], { opacity: 0, y: -10, duration: 0.36, ease: 'power2.in' }, 2.15);
       const land2 = addBoxDrop(1, 2.25, false);
       tl.to(texts[1], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land2 + 0.32);
+      if (mobileHeadings[1]) tl.to(mobileHeadings[1], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land2 + 0.32);
 
       // ── SCROLL 03: CAMPUS CHAPTERS EXITS -> BOX 03 FALLS -> FLAPS SETTLE -> INDUSTRY MENTORS APPEARS ──
       tl.to(texts[1], { opacity: 0, y: -16, duration: 0.36, ease: 'power2.in' }, 4.35);
+      if (mobileHeadings[1]) tl.to(mobileHeadings[1], { opacity: 0, y: -10, duration: 0.36, ease: 'power2.in' }, 4.35);
       const land3 = addBoxDrop(2, 4.45, false);
       tl.to(texts[2], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land3 + 0.32);
+      if (mobileHeadings[2]) tl.to(mobileHeadings[2], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land3 + 0.32);
 
       // ── SCROLL 04: INDUSTRY MENTORS EXITS -> BOX 04 FALLS -> FLAPS SETTLE -> VERIFIED HIRING PARTNERS APPEARS ──
       tl.to(texts[2], { opacity: 0, y: -16, duration: 0.36, ease: 'power2.in' }, 6.55);
+      if (mobileHeadings[2]) tl.to(mobileHeadings[2], { opacity: 0, y: -10, duration: 0.36, ease: 'power2.in' }, 6.55);
       const land4 = addBoxDrop(3, 6.65, false);
       tl.to(texts[3], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land4 + 0.32);
+      if (mobileHeadings[3]) tl.to(mobileHeadings[3], { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, land4 + 0.32);
 
       // ── INTENTIONAL FINAL COMPLETED STACK HOLD ──
       tl.to({}, { duration: 1.45 }, land4 + 0.78);
@@ -223,6 +239,19 @@ export default function WhatIsConnectSection() {
             The Five-Phase <span className="stack-roadmap-title-orange">Engineering Roadmap</span>
           </h2>
         </header>
+
+        {/* MOBILE ONLY: Fixed Phase Heading Slot directly below Section Title */}
+        <div className="stack-mobile-heading-slot" aria-hidden="true">
+          {PHASES.map((phase, idx) => (
+            <div
+              key={`mob-hd-${phase.id}`}
+              ref={(el) => (mobileHeadingRefs.current[idx] = el)}
+              className="stack-mobile-heading-item"
+            >
+              <span className="stack-phase-heading">{phase.heading}</span>
+            </div>
+          ))}
+        </div>
 
         {/* MAIN STAGE: Left Physical Cardboard Box Stack + Middle Single Active Text + Right Negative Space */}
         <div className="stack-roadmap-stage">

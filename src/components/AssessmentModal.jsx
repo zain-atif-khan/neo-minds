@@ -93,7 +93,7 @@ export default function AssessmentModal({ isOpen, onClose, onCompleteScore, navi
 
             <div style={{
               height: '4px',
-              background: '#EEF5FF',
+              background: 'rgba(255, 255, 255, 0.08)',
               borderRadius: '4px',
               margin: '0.8rem 0 1.5rem 0',
               overflow: 'hidden'
@@ -138,7 +138,7 @@ export default function AssessmentModal({ isOpen, onClose, onCompleteScore, navi
                       padding: '1rem 1.25rem',
                       borderRadius: '14px',
                       border: `1.5px solid ${isSelected ? 'var(--accent-blue)' : 'var(--border-light)'}`,
-                      background: isSelected ? 'var(--bg-tertiary)' : '#FFFFFF',
+                      background: isSelected ? 'var(--bg-tertiary)' : 'var(--bg-card)',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -150,7 +150,7 @@ export default function AssessmentModal({ isOpen, onClose, onCompleteScore, navi
                       width: '20px',
                       height: '20px',
                       borderRadius: '50%',
-                      border: `2px solid ${isSelected ? 'var(--accent-blue)' : '#CBD5E1'}`,
+                      border: `2px solid ${isSelected ? 'var(--accent-blue)' : 'rgba(255, 255, 255, 0.25)'}`,
                       background: isSelected ? 'var(--accent-blue)' : 'transparent',
                       display: 'flex',
                       alignItems: 'center',
@@ -218,7 +218,7 @@ export default function AssessmentModal({ isOpen, onClose, onCompleteScore, navi
                       <span>{item.skill}</span>
                       <span style={{ color: item.score >= 70 ? 'var(--accent-blue)' : '#EF4444' }}>{item.score}%</span>
                     </div>
-                    <div style={{ height: '6px', background: '#F1F5F9', borderRadius: '4px', overflow: 'hidden' }}>
+                    <div style={{ height: '6px', background: 'rgba(255, 255, 255, 0.08)', borderRadius: '4px', overflow: 'hidden' }}>
                       <div style={{ height: '100%', width: `${item.score}%`, background: item.score >= 70 ? 'var(--accent-blue)' : '#F59E0B' }} />
                     </div>
                   </div>
@@ -228,9 +228,9 @@ export default function AssessmentModal({ isOpen, onClose, onCompleteScore, navi
 
             <div style={{
               padding: '1rem 1.25rem',
-              background: '#EEF5FF',
+              background: 'rgba(255, 106, 0, 0.10)',
               borderRadius: '14px',
-              border: '1px solid #DCEBFF',
+              border: '1px solid rgba(255, 106, 0, 0.22)',
               marginBottom: '1.5rem',
               display: 'flex',
               alignItems: 'center',

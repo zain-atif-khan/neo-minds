@@ -1,4 +1,6 @@
 import React, { useState, useRef } from 'react';
+import { ECOSYSTEM_FAQS } from '../data/ecosystemData';
+import './InternshipsMobileEditorial.css';
 
 const GATES = [
   {
@@ -103,7 +105,63 @@ export default function InternshipsSection({
   // Gate 01 (index 0) open initially matching requirement
   const [activeGateIndex, setActiveGateIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState('right');
+  const [mobileStageIdx, setMobileStageIdx] = useState(0);
+  const [mobileTab, setMobileTab] = useState('process');
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  const mobileViewportRef = useRef(null);
   const hoverTimerRef = useRef(null);
+
+  const MOBILE_STAGES = [
+    {
+      step: '01',
+      name: 'APPLY',
+      desc: 'Share your background, projects and links to your work.',
+      gateIdx: 0,
+      items: GATES[0].items,
+      note: GATES[0].note,
+      subject: GATES[0].subject,
+      cta: GATES[0].cta,
+      hasDetailLink: true,
+    },
+    {
+      step: '02',
+      name: 'ASSESS',
+      desc: 'Complete a practical project or task to evaluate your skills.',
+      gateIdx: 1,
+      items: GATES[1].items,
+      note: GATES[1].note,
+      subject: GATES[1].subject,
+      cta: hasCompletedAssessment ? GATES[1].ctaReady : GATES[1].ctaPending,
+      hasDetailLink: true,
+    },
+    {
+      step: '03',
+      name: 'REVIEW',
+      desc: 'Our team reviews your work, approach and problem-solving.',
+      gateIdx: 2,
+      items: [...GATES[2].items.slice(0, 2), ...GATES[3].items.slice(0, 2)],
+      note: GATES[2].note,
+      subject: 'PROJECT & TECHNICAL REVIEW',
+      cta: hasCompletedAssessment ? GATES[2].ctaReady : GATES[2].ctaPending,
+      hasDetailLink: false,
+    },
+    {
+      step: '04',
+      name: 'ONBOARD',
+      desc: 'Get selected and start your internship with our team.',
+      gateIdx: 4,
+      items: GATES[4].items,
+      note: GATES[4].note,
+      subject: GATES[4].subject,
+      cta: GATES[4].cta,
+      hasDetailLink: false,
+    },
+  ];
+
+  const selectMobileStage = (idx) => {
+    const clamped = Math.max(0, Math.min(MOBILE_STAGES.length - 1, idx));
+    setMobileStageIdx(clamped);
+  };
 
   const readinessOverall = hasCompletedAssessment ? (currentScore || 82) : 0;
   const skillsScore = hasCompletedAssessment ? (skillBreakdown?.[0]?.score || 86) : 0;
@@ -175,7 +233,6 @@ export default function InternshipsSection({
         {/* SECTION HEADER — Preserved Editorial Intro */}
         <div className="fg-header">
           <div className="fg-header-left">
-            <div className="fg-eyebrow">THE QUALIFICATION PROCESS</div>
             <h2 className="fg-heading">
               Internships that move you <span className="fg-heading-blue">forward.</span>
             </h2>
@@ -277,12 +334,9 @@ export default function InternshipsSection({
                         {gate.step}
                       </div>
 
-                      {/* Eyebrow + Huge Heading + Subtitle */}
+                      {/* Heading + Subtitle */}
                       <div className="ig-header-area">
-                        <div className="ig-gate-eyebrow">
-                          GATE {gate.step} / 05 — {progression.toUpperCase()}
-                        </div>
-                        <h3 className="ig-gate-title">{gate.name}</h3>
+                        <h3 className="ig-gate-title">{gate.step}. {gate.name}</h3>
                         <div className="ig-gate-subject">{gate.subject}</div>
                       </div>
 
@@ -309,7 +363,7 @@ export default function InternshipsSection({
                         {/* Right Column: Stage Status & Actions */}
                         <div className="ig-right-col">
                           <div className="ig-status-block">
-                            <div className="ig-status-eyebrow">STAGE STATUS</div>
+                            <div className="ig-status-label">Stage Status</div>
                             <div className="ig-status-headline">
                               {idx === 1 && !hasCompletedAssessment
                                 ? 'NOT ASSESSED'
@@ -426,209 +480,181 @@ export default function InternshipsSection({
         </div>
 
         {/*
-          THE DEDICATED MOBILE GATE SYSTEM (<= 768px ONLY)
+          THE DEDICATED MOBILE EDITORIAL INTERNSHIP PROCESS (<= 768px ONLY)
           ─────────────────────────────────────────────────────────────────
-          - One gate open at a time (activeGateIndex).
-          - All 5 gates cleanly accessible via horizontal segmented rail.
-          - Same content, same typography, same colors, same criteria & status.
-        {/*
-          THE DEDICATED MOBILE GATE SYSTEM (<= 768px ONLY)
-          ─────────────────────────────────────────────────────────────────
-          - Displays ALL 5 qualification gates written out sequentially.
-          - Zero cards: seamless editorial layout directly on page background.
-          - Authentic typography, organic curved divider lines, numbered criteria.
+          - Pure black background, thin grey rules, subtle dark grid
+          - Oversized condensed headline + two numbered supporting blocks
+          - Four staggered orange stage panels (APPLY, ASSESS, REVIEW, ONBOARD)
+          - Functional Back / Next controls, More Detail drawer, and FAQ tab
           ─────────────────────────────────────────────────────────────────
         */}
-        <div className="ig-mobile-gate-system" aria-label="Internship Qualification Gates Mobile">
-          {/*
-            SINGLE VERTICAL SEQUENCE (5 STAGES)
-            ───────────────────────────────────────────────────────────────────
-            - Exactly ONE stage expanded at a time, replacing its own row inline.
-            - Never show the active stage twice.
-            - Other 4 stages remain compact collapsed rows above/below it.
-            - No cards, no boxed backgrounds, borderless clean white background.
-            ───────────────────────────────────────────────────────────────────
-          */}
-          <div className="ig-mobile-vertical-sequence" role="tablist" aria-label="Qualification Gates Selection">
-            {GATES.map((gate, idx) => {
-              const isActive = activeGateIndex === idx;
-              const progression = getGateProgression(idx);
+        <div className="ig-mobile-gate-system" aria-label="Internship Process Mobile">
+          <div className="ig-ed-root">
+            {/* Continuous Black Canvas Composition */}
+            <div className="ig-ed-grid-box">
+              {mobileTab === 'process' ? (
+                <>
+                  {/* Asymmetric Main Headline */}
+                  <h2 className="ig-ed-headline">
+                    <span className="ig-ed-headline-line1">THE INTERNSHIP</span>
+                    <span className="ig-ed-headline-line2">
+                      JOURNEY AT <span className="ig-ed-orange">NEOMINDS</span>
+                    </span>
+                  </h2>
 
-              if (isActive) {
-                /* ── 1. ACTIVE EXPANDED STAGE IN ITS OWN VERTICAL POSITION ── */
-                return (
-                  <div
-                    key={`mobile-stage-${gate.step}`}
-                    className={`ig-mobile-expanded-stage ${idx > 0 ? 'ig-mobile-expanded-with-prev' : ''} ${idx < GATES.length - 1 ? 'ig-mobile-expanded-with-next' : ''}`}
-                    role="tabpanel"
-                    id={`mobile-gate-${gate.step}`}
-                    aria-label={`Gate ${gate.step}: ${gate.name} (Expanded)`}
-                  >
-                    {/* Large faint background watermark */}
-                    <div className="ig-mobile-watermark" aria-hidden="true">
-                      {gate.step}
-                    </div>
-
-                    {/* Eyebrow & Gate Heading */}
-                    <div className="ig-mobile-header">
-                      <div className="ig-mobile-eyebrow">
-                        GATE {gate.step} / 05 — {progression.toUpperCase()}
-                      </div>
-                      <h3 className="ig-mobile-title">{gate.name}</h3>
-                      <div className="ig-mobile-subject">{gate.subject}</div>
-                    </div>
-
-                    {/* Hand-drawn organic wave divider */}
-                    <div className="ig-mobile-curve-line" aria-hidden="true">
-                      <svg viewBox="0 0 360 14" preserveAspectRatio="none" className="ig-mobile-curve-svg">
-                        <path
-                          d="M 0,7 C 60,13 120,1 180,7 C 240,13 300,1 360,7"
-                          fill="none"
-                          stroke="#1677FF"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                    </div>
-
-                    {/* Criteria List */}
-                    <div className="ig-mobile-criteria">
-                      <div className="ig-mobile-look-heading">What we look at:</div>
-                      <div className="ig-mobile-items-list">
-                        {gate.items.map((item, itemIdx) => (
-                          <div key={itemIdx} className="ig-mobile-item-row">
-                            <span className="ig-mobile-item-num">
-                              {String(itemIdx + 1).padStart(2, '0')}
-                            </span>
-                            <span className="ig-mobile-item-text">{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Supporting note with vertical blue bar */}
-                    <div className="ig-mobile-note-wrap">
-                      <p className="ig-mobile-note-text">{gate.note}</p>
-                    </div>
-
-                    {/* Status Box */}
-                    <div className="ig-mobile-status-block">
-                      <div className="ig-mobile-status-eyebrow">STAGE STATUS</div>
-                      <div className="ig-mobile-status-headline">
-                        {idx === 1 && !hasCompletedAssessment
-                          ? 'NOT ASSESSED'
-                          : progression.toUpperCase()}
-                      </div>
-                      <p className="ig-mobile-status-desc">
-                        {idx === 1 && !hasCompletedAssessment
-                          ? 'We test algorithmic thinking, code organization, and technical explanations.'
-                          : gate.statusDesc}
+                  {/* Two Numbered Supporting Blocks (Right Column) */}
+                  <div className="ig-ed-notes-wrap">
+                    <div className="ig-ed-note-row">
+                      <span className="ig-ed-note-num">[01]</span>
+                      <p className="ig-ed-note-text">
+                        A PRACTICAL, PROJECT-DRIVEN PROCESS THAT IDENTIFIES REAL TALENT.
                       </p>
+                    </div>
+                    <div className="ig-ed-note-row">
+                      <span className="ig-ed-note-num">[02]</span>
+                      <p className="ig-ed-note-text">
+                        YOUR WORK, THINKING AND PROBLEM-SOLVING OPEN THE DOOR — NOT JUST YOUR CV.
+                      </p>
+                    </div>
+                  </div>
 
-                      {/* Readiness Index if Assessment Done */}
-                      {idx === 1 && hasCompletedAssessment && (
-                        <div className="ig-readiness-block" style={{ marginTop: '0.85rem', marginBottom: 0 }}>
-                          <div className="ig-readiness-header">
-                            <span className="ig-rb-title">READINESS INDEX</span>
-                            <span className="ig-rb-score">{readinessOverall}%</span>
-                          </div>
-                          <div className="ig-measurement-list">
-                            {[
-                              { label: 'Skills', val: skillsScore },
-                              { label: 'Projects', val: projectsScore },
-                              { label: 'Assessment', val: assessmentScore },
-                              { label: 'Portfolio', val: portfolioScore },
-                            ].map(({ label, val }) => (
-                              <div key={label} className="ig-measurement-row">
-                                <span className="ig-m-label">{label}</span>
-                                <span className="ig-m-rule">
-                                  <span className="ig-m-fill" style={{ width: `${val}%` }} />
-                                </span>
-                                <span className="ig-m-val">{val}</span>
+                  {/* Four Staggered Orange Stage Panels */}
+                  <div
+                    ref={mobileViewportRef}
+                    className="ig-ed-stages-viewport"
+                    aria-label="Four internship stages"
+                  >
+                    <div className="ig-ed-stages-track">
+                      {MOBILE_STAGES.map((stage, idx) => {
+                        const isActive = mobileStageIdx === idx;
+                        return (
+                          <div
+                            key={stage.step}
+                            className={`ig-ed-stage-col ig-ed-stage-col--${idx} ${
+                              isActive ? 'ig-ed-stage-col--active' : 'ig-ed-stage-col--inactive'
+                            }`}
+                          >
+                            <div className="ig-ed-step-label">STEP {stage.step}</div>
+                            <div
+                              className="ig-ed-stage-panel"
+                              onClick={() => selectMobileStage(idx)}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  selectMobileStage(idx);
+                                }
+                              }}
+                              aria-label={`Step ${stage.step}: ${stage.name}`}
+                            >
+                              <div>
+                                <h3 className="ig-ed-stage-title">{stage.name}</h3>
+                                <p className="ig-ed-stage-desc">{stage.desc}</p>
                               </div>
-                            ))}
+                              {stage.hasDetailLink && (
+                                <button
+                                  type="button"
+                                  className="ig-ed-detail-link"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    selectMobileStage(idx);
+                                    setMobileDetailOpen((prev) => (mobileStageIdx === idx ? !prev : true));
+                                  }}
+                                >
+                                  {mobileDetailOpen && isActive ? 'HIDE DETAIL ↙' : 'MORE DETAIL ↗'}
+                                </button>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        );
+                      })}
                     </div>
+                  </div>
 
-                    {/* Mobile CTA Block */}
-                    <div className="ig-mobile-action-block">
-                      {idx === 0 && !hasCompletedAssessment ? (
-                        <div className="ig-gate01-actions">
-                          <button
-                            className="ig-submit-cta ig-mobile-cta-btn"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onOpenAssessmentModal
-                                ? onOpenAssessmentModal()
-                                : navigateTo && navigateTo('skill-assessment');
-                            }}
-                            type="button"
-                          >
-                            <span>TAKE THE SKILL ASSESSMENT</span>
-                            <span className="ig-cta-arrow">→</span>
-                          </button>
-                          <button
-                            type="button"
-                            className="ig-secondary-link-btn"
-                            style={{ textAlign: 'center', marginTop: '0.35rem' }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleGateCta(0);
-                            }}
-                          >
-                            Or submit profile links directly →
-                          </button>
-                        </div>
-                      ) : (
+                  {/* Back & Next Controls (Bottom-Left) */}
+                  <div className="ig-ed-controls">
+                    <button
+                      type="button"
+                      className="ig-ed-ctrl-btn ig-ed-ctrl-btn--back"
+                      onClick={() => selectMobileStage(mobileStageIdx - 1)}
+                      disabled={mobileStageIdx === 0}
+                    >
+                      back
+                    </button>
+                    <button
+                      type="button"
+                      className="ig-ed-ctrl-btn ig-ed-ctrl-btn--next"
+                      onClick={() => selectMobileStage(mobileStageIdx + 1)}
+                      disabled={mobileStageIdx === MOBILE_STAGES.length - 1}
+                    >
+                      next
+                    </button>
+                  </div>
+
+                  {/* Preserved Stage Details & Action CTA */}
+                  {mobileDetailOpen && (
+                    <div className="ig-ed-drawer">
+                      <div className="ig-ed-drawer-head">
+                        <span className="ig-ed-drawer-sub">
+                          STEP {MOBILE_STAGES[mobileStageIdx].step} · {MOBILE_STAGES[mobileStageIdx].subject}
+                        </span>
                         <button
-                          className="ig-submit-cta ig-mobile-cta-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleGateCta(idx);
-                          }}
                           type="button"
+                          className="ig-ed-drawer-close"
+                          onClick={() => setMobileDetailOpen(false)}
                         >
-                          <span>
-                            {idx === 1
-                              ? hasCompletedAssessment ? gate.ctaReady : gate.ctaPending
-                              : idx === 2
-                              ? hasCompletedAssessment ? gate.ctaReady : gate.ctaPending
-                              : gate.cta}
-                          </span>
-                          <span className="ig-cta-arrow">→</span>
+                          Close ✕
                         </button>
-                      )}
+                      </div>
+                      <ul className="ig-ed-drawer-items">
+                        {MOBILE_STAGES[mobileStageIdx].items.map((item, iIdx) => (
+                          <li key={iIdx}>
+                            <span>{String(iIdx + 1).padStart(2, '0')}</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="ig-ed-drawer-note">{MOBILE_STAGES[mobileStageIdx].note}</p>
+                      <button
+                        type="button"
+                        className="ig-ed-drawer-cta"
+                        onClick={() => handleGateCta(MOBILE_STAGES[mobileStageIdx].gateIdx)}
+                      >
+                        {MOBILE_STAGES[mobileStageIdx].cta} →
+                      </button>
                     </div>
+                  )}
+                </>
+              ) : (
+                /* Fallback Inline Internship FAQ View */
+                <div>
+                  <h2 className="ig-ed-headline" style={{ marginBottom: '0.85rem' }}>
+                    <span className="ig-ed-headline-line1">INTERNSHIP</span>
+                    <span className="ig-ed-headline-line2">
+                      <span className="ig-ed-orange">FAQ</span> &amp; RULES
+                    </span>
+                  </h2>
+                  <div className="ig-ed-faq-list">
+                    {(ECOSYSTEM_FAQS?.internships || []).map((faq, fIdx) => (
+                      <div key={fIdx} className="ig-ed-faq-item">
+                        <h3 className="ig-ed-faq-q">{faq.q}</h3>
+                        <p className="ig-ed-faq-a">{faq.a}</p>
+                      </div>
+                    ))}
                   </div>
-                );
-              }
-
-              /* ── 2. COLLAPSED COMPACT STAGE ROW IN ITS OWN POSITION ── */
-              return (
-                <div
-                  key={`mobile-stage-${gate.step}`}
-                  className={`ig-mobile-gate-row ig-lane--${progression}`}
-                  onClick={() => openGate(idx)}
-                  role="tab"
-                  aria-selected={false}
-                  tabIndex={0}
-                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openGate(idx)}
-                  aria-label={`Open Gate ${gate.step}: ${gate.name} (${progression})`}
-                >
-                  <div className="ig-mobile-gate-left">
-                    <span className="ig-mobile-gate-num">{gate.step}</span>
-                    <span className="ig-mobile-gate-dash">—</span>
-                    <span className="ig-mobile-gate-name">{gate.name}</span>
-                  </div>
-
-                  <div className="ig-mobile-gate-right">
-                    <span className="ig-mobile-gate-status">{progression.toUpperCase()}</span>
+                  <div className="ig-ed-controls">
+                    <button
+                      type="button"
+                      className="ig-ed-ctrl-btn ig-ed-ctrl-btn--back"
+                      onClick={() => setMobileTab('process')}
+                    >
+                      ← back
+                    </button>
                   </div>
                 </div>
-              );
-            })}
+              )}
+            </div>
           </div>
         </div>
 

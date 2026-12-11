@@ -1,0 +1,434 @@
+/* ==========================================================================
+   INTERNSHIPS — EXACT MOBILE EDITORIAL REFERENCE LAYOUT (<= 768px ONLY)
+   Desktop (> 768px) is 100% untouched.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .fg-section {
+    background: var(--bg-primary) !important;
+    padding: 2rem 0 2.5rem !important;
+  }
+
+  .fg-section > .container {
+    padding: 0 0.85rem !important;
+  }
+
+  .fg-section .fg-header,
+  .fg-section .ig-desktop-system {
+    display: none !important;
+  }
+
+  .ig-mobile-gate-system {
+    display: block !important;
+    width: 100%;
+    margin-top: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .ig-ed-root {
+    width: 100%;
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  /* ── 1. EDITORIAL METADATA HEADER ── */
+  .ig-ed-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.42rem 2px;
+    border-top: 1px solid #2e2e2e;
+    border-bottom: 1px solid #2e2e2e;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #c8c8c8;
+    text-transform: uppercase;
+  }
+
+  .ig-ed-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 1.85rem;
+  }
+
+  .ig-ed-nav-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.55rem 2px 0.75rem;
+  }
+
+  .ig-ed-bent-arrow {
+    color: #ff6a00;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-block;
+    transform: translateY(-1px);
+  }
+
+  .ig-ed-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  .ig-ed-nav-btn {
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    min-height: 28px !important;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ff6a00;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── CONTINUOUS BLACK CANVAS (NO BORDER, NO GRID) ── */
+  .ig-ed-grid-box {
+    border: none;
+    background: transparent;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* ── 3. ASYMMETRIC CONDENSED HEADLINE ── */
+  .ig-ed-headline {
+    font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.98rem, 9.4vw, 2.8rem);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .ig-ed-headline-line1 {
+    display: block;
+    text-align: right;
+  }
+
+  .ig-ed-headline-line2 {
+    display: block;
+    text-align: left;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  .ig-ed-orange {
+    color: #ff6a00;
+  }
+
+  /* ── 4. TWO NUMBERED SUPPORTING BLOCKS (RIGHT COLUMN) ── */
+  .ig-ed-notes-wrap {
+    margin: 0.9rem 0 1.35rem auto;
+    width: 56%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .ig-ed-note-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ig-ed-note-num {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #ff6a00;
+    line-height: 1.2;
+  }
+
+  .ig-ed-note-text {
+    font-family: var(--font-sans);
+    font-size: clamp(0.58rem, 2.3vw, 0.7rem);
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #e6e6e6;
+    margin: 0;
+  }
+
+  /* ── 5. FOUR STAGGERED ORANGE STAGE PANELS (ALL 4 VISIBLE) ── */
+  .ig-ed-stages-viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ig-ed-stages-track {
+    display: grid;
+    grid-template-columns: 1.38fr 1.06fr 0.94fr 0.88fr;
+    align-items: start;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .ig-ed-stage-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .ig-ed-step-label {
+    font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+    font-size: clamp(0.88rem, 3.4vw, 1.05rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  .ig-ed-stage-col--active .ig-ed-step-label {
+    color: #ff6a00;
+  }
+
+  .ig-ed-stage-panel {
+    border-radius: 1px;
+    padding: 0.55rem 0.36rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    outline: 1.5px solid transparent;
+    outline-offset: -1.5px;
+    transition: outline-color 0.2s ease, filter 0.2s ease;
+  }
+
+  .ig-ed-stage-col--active .ig-ed-stage-panel {
+    outline-color: rgba(255, 255, 255, 0.85);
+    filter: brightness(1.06);
+  }
+
+  /* Progressively darker NeoMinds orange tones & staggered heights */
+  .ig-ed-stage-col--0 .ig-ed-stage-panel {
+    min-height: 196px;
+    background: #ff6a00;
+  }
+  .ig-ed-stage-col--1 .ig-ed-stage-panel {
+    min-height: 184px;
+    background: #dc5600;
+  }
+  .ig-ed-stage-col--2 .ig-ed-stage-panel {
+    min-height: 162px;
+    background: #9f3c00;
+  }
+  .ig-ed-stage-col--3 .ig-ed-stage-panel {
+    min-height: 146px;
+    background: #5b2200;
+  }
+
+  .ig-ed-stage-title {
+    font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.02rem, 4.05vw, 1.38rem);
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 0.4rem 0;
+  }
+
+  .ig-ed-stage-desc {
+    font-family: var(--font-sans);
+    font-size: clamp(0.56rem, 2.25vw, 0.69rem);
+    line-height: 1.26;
+    color: rgba(255, 255, 255, 0.94);
+    margin: 0 0 0.5rem 0;
+    overflow-wrap: break-word;
+  }
+
+  .ig-ed-detail-link {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+    padding: 1px 0;
+    min-height: 20px !important;
+    font-family: var(--font-sans);
+    font-size: clamp(0.5rem, 1.9vw, 0.6rem);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+    align-self: flex-start;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ── 6. BACK / NEXT CONTROLS (BOTTOM-LEFT) ── */
+  .ig-ed-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    margin-top: 1.05rem;
+  }
+
+  .ig-ed-ctrl-btn {
+    border: none;
+    border-radius: 1px;
+    padding: 0.45rem 1.3rem;
+    min-height: 32px !important;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: lowercase;
+    color: #000000;
+    cursor: pointer;
+    position: relative;
+    transition: opacity 0.2s ease;
+  }
+
+  .ig-ed-ctrl-btn--back {
+    background: #ffffff;
+  }
+
+  .ig-ed-ctrl-btn--next {
+    background: #ff6a00;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+
+  .ig-ed-ctrl-btn--next::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    pointer-events: none;
+  }
+
+  .ig-ed-ctrl-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  /* ── 7. INLINE STAGE DETAIL DRAWER (PRESERVED CRITERIA + CTA, BORDERLESS) ── */
+  .ig-ed-drawer {
+    margin-top: 1.1rem;
+    padding: 0.35rem 0 0.35rem 0.85rem;
+    border: none;
+    background: transparent;
+    border-left: 2px solid #ff6a00;
+  }
+
+  .ig-ed-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.55rem;
+  }
+
+  .ig-ed-drawer-sub {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #ff6a00;
+    text-transform: uppercase;
+  }
+
+  .ig-ed-drawer-close {
+    background: transparent;
+    border: none;
+    color: #888888;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 2px 6px;
+    min-height: 26px !important;
+    cursor: pointer;
+  }
+
+  .ig-ed-drawer-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.7rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .ig-ed-drawer-items li {
+    display: flex;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.38;
+    color: #d4d4d4;
+  }
+
+  .ig-ed-drawer-items li span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #ff6a00;
+    font-weight: 600;
+  }
+
+  .ig-ed-drawer-note {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    line-height: 1.42;
+    color: #999999;
+    margin: 0 0 0.8rem 0;
+  }
+
+  .ig-ed-drawer-cta {
+    width: 100%;
+    background: #ff6a00;
+    border: none;
+    border-radius: 1px;
+    padding: 0.68rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000000;
+    cursor: pointer;
+  }
+
+  /* ── 8. INLINE FAQ VIEW ── */
+  .ig-ed-faq-list {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .ig-ed-faq-item {
+    border-bottom: 1px solid #222222;
+    padding-bottom: 0.7rem;
+  }
+
+  .ig-ed-faq-q {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 0.3rem 0;
+  }
+
+  .ig-ed-faq-a {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: #a3a3a3;
+    margin: 0;
+  }
+}

@@ -39,9 +39,9 @@
 }
 
 .networking-title {
-  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.3rem, 4.2vw, 3.6rem);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: #ffffff;
@@ -146,9 +146,9 @@
 .ladder-row-title {
   display: inline-block;
   margin-left: var(--ladder-offset);
-  font-family: 'Newsreader', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.7rem, 2.9vw, 2.75rem);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: #f0f0f0;
@@ -237,11 +237,6 @@
     margin-bottom: 36px;
   }
 
-  .networking-title {
-    font-size: clamp(2.15rem, 8.2vw, 2.85rem);
-    line-height: 1.1;
-  }
-
   .ladder-step--1 { --ladder-offset: 0%; }
   .ladder-step--2 { --ladder-offset: 6%; }
   .ladder-step--3 { --ladder-offset: 12%; }
@@ -252,7 +247,7 @@
   }
 
   .ladder-row-title {
-    font-size: clamp(1.32rem, 5.2vw, 1.7rem);
+    font-size: clamp(1.18rem, 4.6vw, 1.55rem);
     letter-spacing: -0.02em;
     max-width: calc(100% - var(--ladder-offset));
   }

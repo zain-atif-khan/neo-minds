@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const BrandLogo = ({ onClick, style, className = '', width = 160 }) => (
+export const BrandLogo = ({ onClick, style, className = '', width = 188 }) => (
   <div 
     className={`brand-logo ${className}`} 
     onClick={onClick}
@@ -16,11 +16,11 @@ export const BrandLogo = ({ onClick, style, className = '', width = 160 }) => (
   >
     <img 
       src="/images/neo_minds_logo.png" 
-      alt="NEO MINDS" 
+      alt="NEO MINDS TECH HUB" 
       style={{
         width: `${width}px`,
         height: 'auto',
-        maxHeight: '44px',
+        maxHeight: '46px',
         objectFit: 'contain',
         display: 'block',
         flexShrink: 0,

@@ -1,9 +1,10 @@
 import React from 'react';
+import InternshipsSection from '../components/InternshipsSection';
+import ApplicationSection from '../components/ApplicationSection';
+import LearningTracksSection from '../components/LearningTracksSection';
 import SEOHead from '../components/SEOHead';
 import { PageHero, InlineFAQ, PageCTA } from '../components/PageSections';
 import {
-  HOW_IT_WORKS_STEPS,
-  PIPELINE_STEPS,
   INTERNSHIPS,
   INDUSTRY_BENEFITS,
   ECOSYSTEM_FAQS,
@@ -15,6 +16,7 @@ export default function InternshipsPage({
   onApplyInternship,
   hasCompletedAssessment,
   currentScore,
+  skillBreakdown,
   onOpenAssessmentModal,
 }) {
   const internshipsSchema = {
@@ -40,15 +42,12 @@ export default function InternshipsPage({
         title="Qualification earned through"
         accent="verified work."
         lead="NeoMinds separates training, project builds, and internship selection into transparent milestones—so companies evaluate your live engineering output rather than CV keywords."
-        primaryCta={{
-          label: hasCompletedAssessment ? `Assessment Score: ${currentScore}%` : 'Take Skill Assessment',
-          onClick: () => (onOpenAssessmentModal ? onOpenAssessmentModal() : navigateTo('/skill-assessment')),
-        }}
+        primaryCta={{ label: 'Take Skill Assessment', path: '/skill-assessment' }}
         secondaryCta={{ label: 'Apply for Qualification', path: '/join' }}
         navigateTo={navigateTo}
       />
 
-      {/* Sequential Pathway Distinction */}
+      {/* Sequential Pathway Distinction (No Cards) */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split">
@@ -71,61 +70,20 @@ export default function InternshipsPage({
         </div>
       </section>
 
-      {/* Five-Phase Engineering Roadmap */}
-      <section className="nm-section">
-        <div className="nm-container">
-          <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
-            <h2 className="nm-h2">
-              Five-phase engineering <span>roadmap.</span>
-            </h2>
-            <p className="nm-body">
-              The sequential progression taking students from baseline evaluation to production software and industry placement readiness.
-            </p>
-          </div>
+      {/* Five-Phase Engineering Roadmap (Existing SVG Connected Line Animation) */}
+      <LearningTracksSection navigateTo={navigateTo} />
 
-          <div className="nm-list-rows">
-            {HOW_IT_WORKS_STEPS.map((step) => (
-              <div key={step.number} className="nm-list-row">
-                <span className="nm-row-num">{step.number}</span>
-                <div>
-                  <h3 className="nm-row-title">{step.title}</h3>
-                  <p className="nm-inline-meta" style={{ marginTop: '0.3rem' }}>{step.tagline}</p>
-                </div>
-                <div className="nm-prose-stack" style={{ gap: '0.5rem' }}>
-                  <p className="nm-body">{step.description}</p>
-                  <p className="nm-inline-meta">Outcomes: {step.outcomes.join(' · ')}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 5-Gate Qualification System (Desktop Horizontal Gates + Mobile Accordion) */}
+      <InternshipsSection
+        navigateTo={navigateTo}
+        onApplyInternship={onApplyInternship}
+        hasCompletedAssessment={hasCompletedAssessment}
+        currentScore={currentScore}
+        skillBreakdown={skillBreakdown}
+        onOpenAssessmentModal={onOpenAssessmentModal}
+      />
 
-      {/* 5-Gate Qualification Sequence */}
-      <section className="nm-section">
-        <div className="nm-container">
-          <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
-            <h2 className="nm-h2">
-              Five-gate <span>qualification.</span>
-            </h2>
-            <p className="nm-body">
-              Every applicant progresses through five clear evaluation gates before matching with partner engineering teams.
-            </p>
-          </div>
-
-          <div className="nm-list-rows">
-            {PIPELINE_STEPS.map((gate) => (
-              <div key={gate.step} className="nm-list-row">
-                <span className="nm-row-num">{gate.step}</span>
-                <h3 className="nm-row-title">{gate.title}</h3>
-                <p className="nm-body">{gate.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Verified Internship Roles List */}
+      {/* Verified Internship Roles List (No Cards) */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split" style={{ marginBottom: '2.25rem' }}>
@@ -168,7 +126,7 @@ export default function InternshipsPage({
         </div>
       </section>
 
-      {/* Industry Partner Connections */}
+      {/* Industry Partner Connections (No Cards) */}
       <section className="nm-section">
         <div className="nm-container">
           <div className="nm-editorial-split">
@@ -185,6 +143,9 @@ export default function InternshipsPage({
           </div>
         </div>
       </section>
+
+      {/* Student & Ambassador Application Pathways */}
+      <ApplicationSection />
 
       <InlineFAQ faqs={ECOSYSTEM_FAQS.internships} />
 

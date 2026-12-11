@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { X, ArrowUpRight, ArrowLeft, ArrowRight, CheckCircle2, Layers, Cpu } from 'lucide-react';
+import { X, ArrowUpRight, ArrowRight, CheckCircle2, Layers, Cpu } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -108,6 +108,7 @@ export default function ProjectsSection() {
   const sectionRef = useRef(null);
   const stackStageRef = useRef(null);
   const cardRefs = useRef([]);
+  const mobileProjectRefs = useRef([]);
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -132,19 +133,6 @@ export default function ProjectsSection() {
     };
   }, [selectedProject]);
 
-  // Dynamically cycle through projects every 2 seconds on mobile
-  useEffect(() => {
-    if (selectedProject) return;
-
-    const interval = setInterval(() => {
-      if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-        setActiveIdx((prev) => (prev + 1) % STACK_PROJECTS.length);
-      }
-    }, 2000);
-
-    return () => clearInterval(interval);
-  }, [selectedProject]);
-
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stackStageRef.current;
@@ -158,8 +146,9 @@ export default function ProjectsSection() {
       const total = cards.length;
       if (total === 0) return;
 
-      // Scroll distance calculated dynamically from number of projects: crisp, tight stack transitions
-      const scrollDistance = total * 220;
+      // Scroll distance calculated dynamically: generous breathing room for all 4 project sheets
+      // 4 cards * 650px = 2600px total pinned travel distance
+      const scrollDistance = total * 650;
 
       // Initial placement:
       // Card 0 starts active at front center (yPercent: 0, y: 0)
@@ -173,6 +162,7 @@ export default function ProjectsSection() {
         });
       });
 
+      // Master GSAP Timeline with explicit timing and intentional FINAL HOLD
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -181,17 +171,17 @@ export default function ProjectsSection() {
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
-          scrub: 0.6,
+          scrub: 0.5,
+          refreshPriority: 4,
           invalidateOnRefresh: true,
           onUpdate(self) {
             const p = self.progress;
-            // Accurately map progress to active project phase
             let phase = 0;
-            if (p < 0.28) {
+            if (p < 0.25) {
               phase = 0;
-            } else if (p < 0.58) {
+            } else if (p < 0.52) {
               phase = 1;
-            } else if (p < 0.85) {
+            } else if (p < 0.78) {
               phase = 2;
             } else {
               phase = 3;
@@ -202,105 +192,86 @@ export default function ProjectsSection() {
       });
 
       // Sequential physical stack transitions:
-      // Incoming card slides directly over the previous card to yPercent: 0.
-      // Once it arrives, it completely and 100% covers the previous card.
-      // ZERO opacity changes — all screenshots remain 100% solid & crisp.
+      // Total timeline duration = 10.0 units
+      // Card 01 rests alone at front from 0.0 to 1.8
+      tl.to({}, { duration: 1.8 });
 
-      // Phase 1 -> 2: Project 02 slides up to completely cover Project 01
+      // Phase 1 -> 2: Project 02 slides up to completely cover Project 01 (1.8 -> 3.2)
       if (cards[1]) {
-        tl.to({}, { duration: 0.25 })
-          .to(
-            cards[1],
-            { yPercent: 0, ease: 'power2.out', duration: 1 },
-            '>'
-          );
+        tl.to(cards[1], {
+          yPercent: 0,
+          ease: 'power2.out',
+          duration: 1.4,
+        });
       }
+      // Project 02 rests in front (3.2 -> 4.6)
+      tl.to({}, { duration: 1.4 });
 
-      // Phase 2 -> 3: Project 03 slides up to completely cover Project 02
+      // Phase 2 -> 3: Project 03 slides up to completely cover Project 02 (4.6 -> 6.0)
       if (cards[2]) {
-        tl.to({}, { duration: 0.25 })
-          .to(
-            cards[2],
-            { yPercent: 0, ease: 'power2.out', duration: 1 },
-            '>'
-          );
+        tl.to(cards[2], {
+          yPercent: 0,
+          ease: 'power2.out',
+          duration: 1.4,
+        });
       }
+      // Project 03 rests in front (6.0 -> 7.4)
+      tl.to({}, { duration: 1.4 });
 
-      // Phase 3 -> 4: Project 04 slides up immediately over Project 03 (no dead gap)
+      // Phase 3 -> 4: Project 04 slides up over Project 03 (7.4 -> 8.5)
       if (cards[3]) {
-        tl.to({}, { duration: 0.25 })
-          .to(
-            cards[3],
-            { yPercent: 0, ease: 'power2.out', duration: 1 },
-            '>'
-          );
+        tl.to(cards[3], {
+          yPercent: 0,
+          ease: 'power2.out',
+          duration: 1.1,
+        });
       }
 
-      // Final settle on Project 04
-      tl.to({}, { duration: 0.25 });
+      // ── CRITICAL REQUIREMENT: INTENTIONAL FINAL HOLD ON PROJECT 04 (8.5 -> 10.0) ──
+      // Project 04 is 100% settled and stationary for the final 15% of scroll (~390px)!
+      // Section unpins ONLY AFTER the visitor has comfortably viewed the finished state!
+      tl.to({}, { duration: 1.5 });
+    });
+
+    // Mobile: Scroll-driven Editorial Project Showcase (no pinning, no carousel)
+    mm.add('(max-width: 768px)', () => {
+      const mobileItems = mobileProjectRefs.current.filter(Boolean);
+      if (mobileItems.length === 0) return;
+
+      mobileItems.forEach((item, i) => {
+        const numEl = item.querySelector('.ps-mobile-big-num');
+        const mediaEl = item.querySelector('.ps-mobile-media');
+        const infoEl = item.querySelector('.ps-mobile-info');
+
+        gsap.set([mediaEl, infoEl], { opacity: 0, y: 28 });
+        if (numEl) gsap.set(numEl, { opacity: 0.15, y: 24 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 84%',
+            toggleActions: 'play none none reverse',
+          },
+        });
+
+        if (numEl) {
+          tl.to(numEl, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0);
+        }
+        tl.to(mediaEl, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.05);
+        tl.to(infoEl, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0.14);
+
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 55%',
+          end: 'bottom 45%',
+          onEnter: () => setActiveIdx(i),
+          onEnterBack: () => setActiveIdx(i),
+        });
+      });
     });
 
     return () => mm.revert();
   }, []);
-
-  // Touch & swipe gestures for mobile showcase (does not hijack vertical page scroll)
-  const touchStartX = useRef(0);
-  const touchStartY = useRef(0);
-  const touchEndX = useRef(0);
-  const isHorizontalSwipe = useRef(false);
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-    touchEndX.current = e.touches[0].clientX;
-    isHorizontalSwipe.current = false;
-  };
-
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.touches[0].clientX;
-    const deltaX = Math.abs(touchEndX.current - touchStartX.current);
-    const deltaY = Math.abs(e.touches[0].clientY - touchStartY.current);
-
-    // Only recognize as horizontal swipe if horizontal displacement is significantly greater than vertical
-    if (deltaX > deltaY && deltaX > 12) {
-      isHorizontalSwipe.current = true;
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (!isHorizontalSwipe.current) return;
-    const diffX = touchEndX.current - touchStartX.current;
-    const threshold = 40; // minimum swipe distance in px
-
-    if (diffX < -threshold) {
-      // Swipe left -> Next project
-      setActiveIdx((prev) => Math.min(prev + 1, STACK_PROJECTS.length - 1));
-    } else if (diffX > threshold) {
-      // Swipe right -> Previous project
-      setActiveIdx((prev) => Math.max(prev - 1, 0));
-    }
-  };
-
-  // Pointer drag support for desktop emulators or mouse testing
-  const isPointerDown = useRef(false);
-  const pointerStartX = useRef(0);
-
-  const handlePointerDown = (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    isPointerDown.current = true;
-    pointerStartX.current = e.clientX;
-  };
-
-  const handlePointerUp = (e) => {
-    if (!isPointerDown.current) return;
-    isPointerDown.current = false;
-    const diff = e.clientX - pointerStartX.current;
-    if (diff < -45) {
-      setActiveIdx((prev) => Math.min(prev + 1, STACK_PROJECTS.length - 1));
-    } else if (diff > 45) {
-      setActiveIdx((prev) => Math.max(prev - 1, 0));
-    }
-  };
 
   return (
     <section ref={sectionRef} className="ps-root" id="projects">
@@ -309,7 +280,6 @@ export default function ProjectsSection() {
         {/* ── SECTION HEADER (Shared, perfectly responsive) ── */}
         <div className="ps-header">
           <div className="ps-header-left">
-            <div className="ps-eyebrow">FEATURED PROJECTS</div>
             <h2 className="ps-heading">
               Real Projects.<br />
               Real <span className="ps-heading-blue">Impact.</span>
@@ -322,7 +292,7 @@ export default function ProjectsSection() {
               Designed for the real world.
             </p>
 
-            <div className="ps-counter-bar">
+            <div className="ps-counter-bar ps-desktop-only">
               <div className="ps-counter-number">
                 <span className="ps-counter-cur">{String(activeIdx + 1).padStart(2, '0')}</span>
                 <span className="ps-counter-slash">/</span>
@@ -376,9 +346,7 @@ export default function ProjectsSection() {
                     />
                   </div>
                   <div className="ps-card-hover-pill">
-                    <span className="ps-hover-pulse" />
                     <span className="ps-hover-text">Inspect Specs & Breakdown</span>
-                    <ArrowUpRight size={13} className="ps-hover-arrow" />
                   </div>
                 </div>
                 <div className="ps-card-back" aria-hidden="true">
@@ -397,97 +365,82 @@ export default function ProjectsSection() {
           <span className="ps-hint-text">Scroll to inspect archive · Click sheet for breakdown</span>
         </div>
 
-        {/* ── MOBILE SWIPEABLE SHOWCASE (Mobile only max-width: 768px — No cards, no stack pinning) ── */}
+        {/* ── MOBILE SCROLL-DRIVEN EDITORIAL SHOWCASE (Mobile only max-width: 768px) ── */}
         <div className="ps-mobile-showcase">
-          <div
-            className="ps-mobile-slider-viewport"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-          >
-            <div
-              className="ps-mobile-slider-track"
-              style={{ transform: `translateX(-${activeIdx * 100}%)` }}
+          {STACK_PROJECTS.map((proj, idx) => (
+            <article
+              key={proj.id}
+              ref={(el) => (mobileProjectRefs.current[idx] = el)}
+              className="ps-mobile-project"
             >
-              {STACK_PROJECTS.map((proj, idx) => (
-                <div key={proj.id} className="ps-mobile-slide">
-                  {/* Direct natural screenshot — zero card panels, zero decorative layers */}
-                  <div
-                    className="ps-mobile-media"
-                    onClick={() => setSelectedProject(proj)}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Inspect ${proj.title}`}
-                  >
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      className="ps-mobile-img"
-                      loading={idx === 0 ? "eager" : "lazy"}
-                      draggable={false}
-                    />
-                  </div>
-
-                  {/* Clean project information layout */}
-                  <div className="ps-mobile-info">
-                    <div className="ps-mobile-meta">
-                      <span className="ps-mobile-num">{proj.n} / 04</span>
-                      <span className="ps-mobile-sep" aria-hidden="true">·</span>
-                      <span className="ps-mobile-category">{proj.category}</span>
-                    </div>
-
-                    <h3 className="ps-mobile-title">{proj.title}</h3>
-
-                    <p className="ps-mobile-desc">{proj.shortDesc}</p>
-
-                    <div className="ps-mobile-tags">
-                      {proj.tech.slice(0, 3).map((t, ti) => (
-                        <span key={ti} className="ps-mobile-tag">{t}</span>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      className="ps-mobile-link"
-                      onClick={() => setSelectedProject(proj)}
-                    >
-                      <span>Explore Project</span>
-                      <ArrowUpRight size={14} className="ps-mobile-link-arrow" />
-                    </button>
-                  </div>
+              {/* Oversized serif project number behind/above screenshot + counter */}
+              <div className="ps-mobile-num-row">
+                <span className="ps-mobile-big-num" aria-hidden="true">
+                  {proj.n}
+                </span>
+                <div className="ps-mobile-step-wrap" aria-label={`Project ${idx + 1} of ${STACK_PROJECTS.length}`}>
+                  <span className="ps-mobile-step-text">
+                    <span className="ps-mobile-step-cur">{proj.n}</span>
+                    <span className="ps-mobile-step-total"> / 0{STACK_PROJECTS.length}</span>
+                  </span>
+                  <span className="ps-mobile-step-bars" aria-hidden="true">
+                    {STACK_PROJECTS.map((_, barIdx) => (
+                      <span
+                        key={barIdx}
+                        className={`ps-mobile-step-bar ${barIdx === idx ? 'ps-mobile-step-bar--active' : ''}`}
+                      />
+                    ))}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
 
-          {/* Minimal Navigation & Progress Row */}
-          <div className="ps-mobile-nav-bar">
-            <button
-              type="button"
-              className="ps-mobile-arrow-btn"
-              onClick={() => setActiveIdx((prev) => Math.max(0, prev - 1))}
-              disabled={activeIdx === 0}
-              aria-label="Previous project"
-            >
-              <ArrowLeft size={16} />
-            </button>
+              {/* Large real project screenshot */}
+              <div
+                className="ps-mobile-media"
+                onClick={() => setSelectedProject(proj)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(proj);
+                  }
+                }}
+                aria-label={`Inspect ${proj.title}`}
+              >
+                <img
+                  src={proj.image}
+                  alt={proj.title}
+                  className="ps-mobile-img"
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  draggable={false}
+                />
+              </div>
 
-            <span className="ps-mobile-nav-counter">
-              {String(activeIdx + 1).padStart(2, '0')} / {String(STACK_PROJECTS.length).padStart(2, '0')}
-            </span>
+              {/* Editorial project information directly below screenshot */}
+              <div className="ps-mobile-info">
+                <div className="ps-mobile-cat-row">
+                  <span className="ps-mobile-cat-bar" aria-hidden="true" />
+                  <span className="ps-mobile-category">{proj.category}</span>
+                </div>
 
-            <button
-              type="button"
-              className="ps-mobile-arrow-btn"
-              onClick={() => setActiveIdx((prev) => Math.min(STACK_PROJECTS.length - 1, prev + 1))}
-              disabled={activeIdx === STACK_PROJECTS.length - 1}
-              aria-label="Next project"
-            >
-              <ArrowRight size={16} />
-            </button>
-          </div>
+                <h3 className="ps-mobile-title">{proj.title}</h3>
+
+                <p className="ps-mobile-desc">{proj.shortDesc}</p>
+
+                <p className="ps-mobile-tech-line">{proj.tech.slice(0, 4).join(' · ')}</p>
+
+                <button
+                  type="button"
+                  className="ps-mobile-link"
+                  onClick={() => setSelectedProject(proj)}
+                >
+                  <span>Explore Project</span>
+                  <ArrowRight size={16} className="ps-mobile-link-arrow" />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
 
       </div>
@@ -550,7 +503,9 @@ export default function ProjectsSection() {
                 <ul className="ps-modal-arch-list">
                   {selectedProject.architecture.map((item, idx) => (
                     <li key={idx} className="ps-modal-arch-item">
-                      <CheckCircle2 size={15} className="ps-arch-check" />
+                      <span className="ps-arch-num" style={{ fontFamily: 'var(--font-mono, monospace)', fontSize: '0.75rem', fontWeight: 700, color: '#FF6A00', marginRight: '8px' }}>
+                        0{idx + 1}
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
